@@ -6,7 +6,7 @@
     <title>Instalación — Documentación de tgc</title>
     <meta
       name="description"
-      content="Cómo instalar telegram-cli (tgc): entorno virtual con pip, extras opcionales, EXE de Windows, primeros pasos y un prompt para que tu agente lo instale y verifique."
+      content="Cómo instalar telegram-cli (tgc): entorno virtual con pip, extras opcionales, binarios para Windows, Linux y macOS, primeros pasos y un prompt para que tu agente lo instale y verifique."
     />
     <meta name="theme-color" content="#060a11" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,7 @@
     <meta property="og:title" content="Instalación — Documentación de tgc" />
     <meta
       property="og:description"
-      content="Instala tgc con venv + pip o con el EXE de Windows, y deja la autenticación lista en dos pasos."
+      content="Instala tgc con venv + pip o con los binarios para Windows, Linux y macOS, y deja la autenticación lista en dos pasos."
     />
     <meta property="og:url" content="https://elfrask.github.io/telegram-cli.github.io/docs/instalacion.html" />
     <link rel="canonical" href="https://elfrask.github.io/telegram-cli.github.io/docs/instalacion.html" />
@@ -103,7 +103,7 @@
           <div class="chip-row">
             <span class="chip chip--accent">Python ≥ 3.10</span>
             <span class="chip">venv + pip</span>
-            <span class="chip">EXE Windows</span>
+            <span class="chip">Binarios Win/Linux/macOS</span>
             <span class="chip">0 deps obligatorias</span>
           </div>
         </div>
@@ -123,7 +123,7 @@
             <nav class="page-toc" aria-label="Secciones de esta página">
               <a href="#requisitos">Antes de empezar</a>
               <a href="#opcion-a">Opción A · venv + pip</a>
-              <a href="#opcion-b">Opción B · EXE de Windows</a>
+              <a href="#opcion-b">Opción B · Binarios Windows/Linux/macOS</a>
               <a href="#extras">Extras opcionales</a>
               <a href="#primeros-pasos">Primeros pasos</a>
               <a href="#pidelo-a-tu-agente">Pídeselo a tu agente</a>
@@ -278,24 +278,58 @@ python -m telegram_cli version</code></pre>
             </section>
 
             <section id="opcion-b">
-              <h2>Opción B · EXE para Windows</h2>
+              <h2>Opción B · Binarios para Windows, Linux y macOS</h2>
               <p>
-                Si no quieres instalar Python, descarga el ejecutable autocontenido de
+                Si no quieres instalar Python, descarga el binario autocontenido de
                 <a
-                  href="https://github.com/elfrask/telegram-cli/releases"
+                  href="https://github.com/elfrask/telegram-cli/releases/latest"
                   target="_blank"
                   rel="noopener"
                   >GitHub Releases</a
-                >. El asset de la release se llama
-                <code>tgc-v&lt;versión&gt;-windows-x64.exe</code> (por ejemplo,
-                <code>tgc-v1.0.0-windows-x64.exe</code>), con su <code>.sha256</code> al lado.
+                >. Cada release publica cuatro binarios (PyInstaller onefile), cada uno con su
+                <code>.sha256</code>:
               </p>
 
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Plataforma</th>
+                      <th>Asset</th>
+                      <th>Nota</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Windows x64</td>
+                      <td><code>tgc-v&lt;versión&gt;-windows-x64.exe</code></td>
+                      <td>SmartScreen puede avisar (sin firmar)</td>
+                    </tr>
+                    <tr>
+                      <td>Linux x64</td>
+                      <td><code>tgc-v&lt;versión&gt;-linux-x64</code></td>
+                      <td><code>chmod +x</code> tras descargar</td>
+                    </tr>
+                    <tr>
+                      <td>macOS Intel (x64)</td>
+                      <td><code>tgc-v&lt;versión&gt;-macos-x64</code></td>
+                      <td><code>chmod +x</code> y Gatekeeper</td>
+                    </tr>
+                    <tr>
+                      <td>macOS Apple Silicon (arm64)</td>
+                      <td><code>tgc-v&lt;versión&gt;-macos-arm64</code></td>
+                      <td><code>chmod +x</code> y Gatekeeper</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>Windows</h3>
               <ol class="steps">
                 <li>
                   <p>
-                    Descarga el <code>tgc-v&lt;versión&gt;-windows-x64.exe</code> (por ejemplo,
-                    <code>tgc-v1.0.0-windows-x64.exe</code>) desde la última release.
+                    Descarga <code>tgc-v1.0.0-windows-x64.exe</code> y su
+                    <code>.sha256</code> desde la última release.
                   </p>
                 </li>
                 <li>
@@ -316,19 +350,35 @@ tgc version</code></pre>
                 </li>
                 <li>
                   <p>
-                    Abre una terminal nueva y ejecuta los mismos comandos que con la instalación por
-                    pip: <code>tgc set token</code>, <code>tgc login</code>.
+                    Abre una terminal nueva y ejecuta <code>tgc set token</code> y
+                    <code>tgc login</code>.
                   </p>
                 </li>
               </ol>
 
+              <h3>Linux y macOS</h3>
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">bash · linux / macOS</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code># descarga el binario y su .sha256 de la release (v1.0.0)
+chmod +x tgc-v1.0.0-linux-x64          # o -macos-x64 / -macos-arm64
+shasum -a 256 -c tgc-v1.0.0-linux-x64.sha256
+mkdir -p "$HOME/.local/bin"
+mv tgc-v1.0.0-linux-x64 "$HOME/.local/bin/tgc"
+export PATH="$HOME/.local/bin:$PATH"   # añádelo a .bashrc/.zshrc
+tgc version</code></pre>
+              </div>
+
               <div class="callout callout--warn">
                 <span class="callout-icon" aria-hidden="true">!</span>
                 <p>
-                  Windows puede mostrar un aviso de SmartScreen con binarios sin firmar:
-                  <strong>Más información → Ejecutar de todas formas</strong>. Descarga siempre desde
-                  el repositorio oficial y verifica el <code>.sha256</code> que acompaña al asset. Si
-                  tu versión o arquitectura aún no tiene binario, usa la opción A.
+                  Los binarios no están firmados: Windows puede mostrar SmartScreen
+                  (<strong>Más información → Ejecutar de todas formas</strong>) y macOS puede
+                  bloquearlo; tras <code>chmod +x</code> usa
+                  <code>xattr -d com.apple.quarantine &lt;binario&gt;</code> o clic derecho → Abrir.
+                  Verifica siempre el <code>.sha256</code> y descarga solo del repositorio oficial.
                 </p>
               </div>
 

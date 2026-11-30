@@ -185,22 +185,23 @@
                     <tr>
                       <td>Assets</td>
                       <td>
-                        <code>tgc-v1.0.0-windows-x64.exe</code> (19,7 MiB) +
+                        4 binarios: <code>windows-x64.exe</code>, <code>linux-x64</code>,
+                        <code>macos-x64</code> y <code>macos-arm64</code>, cada uno con su
                         <code>.sha256</code>
                       </td>
                     </tr>
                     <tr>
-                      <td>SHA-256 del EXE</td>
-                      <td><code>fafd99d32f26b70188a017d941205bac85ba60dc7beee5b92b526ab9168f36da</code></td>
+                      <td>SHA-256 (Windows)</td>
+                      <td><code>a36e121bb6e33da8b64c5e42d182358184aecd25e0fa6b827e99478095724857</code></td>
                     </tr>
                     <tr>
                       <td>Workflow de release</td>
                       <td>
                         <a
-                          href="https://github.com/elfrask/telegram-cli/actions/runs/46477130797"
+                          href="https://github.com/elfrask/telegram-cli/actions/runs/46481320864"
                           target="_blank"
                           rel="noopener"
-                          >run 46477130797</a
+                          >run 46481320864</a
                         >
                         · build + publish en verde
                       </td>
@@ -265,7 +266,7 @@
                       <td><code>elfrask/telegram-cli</code></td>
                       <td><code>master</code></td>
                       <td>
-                        CLI en Python, tests y empaquetado del EXE. Incluye <code>site/</code> como
+                        CLI en Python, tests y empaquetado multiplataforma. Incluye <code>site/</code> como
                         submódulo.
                       </td>
                     </tr>
@@ -300,7 +301,7 @@
                       <td><code>release.yml</code></td>
                       <td>push de tag <code>v*</code> o <code>workflow_dispatch</code></td>
                       <td>
-                        Valida tag contra <code>VERSION</code>, tests, build del EXE onefile,
+                        Valida tag contra <code>VERSION</code>, tests, build de binarios onefile,
                         smoke, SHA256 y publicación de la Release (con gate humano).
                       </td>
                     </tr>
@@ -419,17 +420,19 @@ pnpm preview    # sirve dist/</code></pre>
                 <li>
                   <p>
                     <strong>Build y validación:</strong> tests, instalación de
-                    <code>packaging/requirements-build.txt</code> y <code>.[full,dev]</code>,
-                    EXE onefile con PyInstaller, smoke del EXE y del daemon frozen, SHA256 y
-                    artefacto del run.
+                    <code>packaging/requirements-build.txt</code> y <code>.[full]</code>, y una
+                    matriz que construye con PyInstaller onefile y hace smoke del daemon frozen en
+                    <code>windows-latest</code>, <code>ubuntu-22.04</code>,
+                    <code>macos-15-intel</code> y <code>macos-15</code>.
                   </p>
                 </li>
                 <li>
                   <p>
                     <strong>Publicación con gate:</strong> el job <code>publish</code> usa el
-                    environment <code>release</code> (reviewers) y crea o actualiza la Release de
-                    forma idempotente con <code>tgc-v1.0.0-windows-x64.exe</code> y su
-                    <code>.sha256</code>.
+                    environment <code>release</code> (reviewers), renombra los binarios al tag y
+                    actualiza la Release de forma idempotente con los 4 binarios
+                    (<code>windows-x64.exe</code>, <code>linux-x64</code>, <code>macos-x64</code>,
+                    <code>macos-arm64</code>) y sus <code>.sha256</code>.
                   </p>
                 </li>
               </ol>
@@ -477,10 +480,10 @@ git push origin v1.0.0</code></pre>
                     <tr>
                       <td>Tag vs <code>VERSION</code></td>
                       <td><code>release.yml</code></td>
-                      <td>Evita publicar un EXE con versión distinta al tag.</td>
+                      <td>Evita publicar un binario con versión distinta al tag.</td>
                     </tr>
                     <tr>
-                      <td>Tests + smoke del EXE</td>
+                      <td>Tests + smoke del binario</td>
                       <td><code>release.yml</code> (build)</td>
                       <td>No se publica un binario roto o sin daemon frozen.</td>
                     </tr>
@@ -525,14 +528,14 @@ git push origin v1.0.0</code></pre>
                       <td><code>python -m pytest -q</code> → 460 tests verdes</td>
                     </tr>
                     <tr>
-                      <td>EXE onedir + smoke</td>
+                      <td>Binario onedir + smoke</td>
                       <td>15/15 comprobaciones</td>
                     </tr>
                     <tr>
                       <td>Release v1.0.0 (<code>release.yml</code>)</td>
                       <td>
-                        build + <code>publish</code> en verde · EXE 19,7 MiB y
-                        <code>.sha256</code> adjuntos
+                        matriz de 4 builds + <code>publish</code> en verde · binarios
+                        Windows/Linux/macOS y sus <code>.sha256</code>
                       </td>
                     </tr>
                     <tr>
@@ -562,7 +565,7 @@ python -m http.server 8099 --directory .tmp/pages-sim</code></pre>
               </div>
 
               <p class="table-note">
-                En el sandbox de desarrollo el EXE onefile no se puede ejecutar (el bootloader
+                En el sandbox de desarrollo el binario onefile no se puede ejecutar (el bootloader
                 extrae <code>_MEI*</code> con permisos solo-owner); por eso el smoke local usa
                 <code>--onedir</code> y el onefile se valida en CI (<code>windows-latest</code>).
               </p>
@@ -627,6 +630,14 @@ python -m http.server 8099 --directory .tmp/pages-sim</code></pre>
                         contexto git. Se añadió <code>actions/checkout</code> al job y se republicó
                         con <code>workflow_dispatch publish=true</code>; el tag se mantuvo en
                         <code>v1.0.0</code>.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Builds multiplataforma</td>
+                      <td>
+                        La release <code>v1.0.0</code> se reemplazó con 4 binarios
+                        (windows-x64, linux-x64, macos-x64 y macos-arm64) más sus
+                        <code>.sha256</code>, construidos en matriz por <code>release.yml</code>.
                       </td>
                     </tr>
                     <tr>
@@ -713,11 +724,15 @@ tgc version</code></pre>
 
               <div class="code">
                 <div class="code-head">
-                  <span class="code-lang">powershell · EXE de Windows</span>
+                  <span class="code-lang">bash · binario precompilado</span>
                   <button class="copy" type="button" data-copy>Copiar</button>
                 </div>
-                <pre><code># descarga tgc-v1.0.0-windows-x64.exe desde GitHub Releases
-# y verifica el .sha256 publicado junto al asset
+                <pre><code># descarga el binario de tu plataforma y su .sha256 (v1.0.0)
+chmod +x tgc-v1.0.0-linux-x64            # o -macos-x64 / -macos-arm64
+shasum -a 256 -c tgc-v1.0.0-linux-x64.sha256
+./tgc-v1.0.0-linux-x64 version
+
+# Windows (PowerShell):
 Get-FileHash .\tgc-v1.0.0-windows-x64.exe -Algorithm SHA256
 .\tgc-v1.0.0-windows-x64.exe version</code></pre>
               </div>
@@ -727,30 +742,43 @@ Get-FileHash .\tgc-v1.0.0-windows-x64.exe -Algorithm SHA256
                 <table>
                   <thead>
                     <tr>
+                      <th>Plataforma</th>
                       <th>Asset</th>
-                      <th>Contenido</th>
+                      <th>Tamaño</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
+                      <td>Windows x64</td>
                       <td><code>tgc-v1.0.0-windows-x64.exe</code></td>
-                      <td>
-                        EXE onefile para Windows x64 (PyInstaller; sin firmar) · 20.636.396 B
-                        (~19,7 MiB).
-                      </td>
+                      <td>20.633.554 B</td>
                     </tr>
                     <tr>
-                      <td><code>tgc-v1.0.0-windows-x64.exe.sha256</code></td>
-                      <td>Hash SHA256 para verificar la descarga · 93 B.</td>
+                      <td>Linux x64</td>
+                      <td><code>tgc-v1.0.0-linux-x64</code></td>
+                      <td>36.811.928 B</td>
+                    </tr>
+                    <tr>
+                      <td>macOS Intel (x64)</td>
+                      <td><code>tgc-v1.0.0-macos-x64</code></td>
+                      <td>16.572.512 B</td>
+                    </tr>
+                    <tr>
+                      <td>macOS Apple Silicon (arm64)</td>
+                      <td><code>tgc-v1.0.0-macos-arm64</code></td>
+                      <td>17.903.264 B</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
 
               <p class="table-note">
-                SHA-256 del EXE:
-                <code>fafd99d32f26b70188a017d941205bac85ba60dc7beee5b92b526ab9168f36da</code>.
-                El asset <code>.sha256</code> contiene el mismo hash; descarga ambos desde
+                Cada binario incluye su <code>.sha256</code>. SHA-256:
+                Windows <code>a36e121bb6e33da8b64c5e42d182358184aecd25e0fa6b827e99478095724857</code>,
+                Linux <code>96d60e267cca689e842712f787f6a64465bf09f1015fa43766cced90fe83eaf6</code>,
+                macOS x64 <code>a3797be6819c598aedb229f80ecaf859518445c94c7f4ef2a89b876b16a32db5</code>,
+                macOS arm64 <code>1e88cc9dc858176a0e93e05d1fd89d939b07b8fbe9d220d6da09aea5c8f73077</code>.
+                Descárgalos desde
                 <a
                   href="https://github.com/elfrask/telegram-cli/releases/tag/v1.0.0"
                   target="_blank"
@@ -775,7 +803,7 @@ Get-FileHash .\tgc-v1.0.0-windows-x64.exe -Algorithm SHA256
               <div class="callout callout--warn">
                 <span class="callout-icon" aria-hidden="true">!</span>
                 <p>
-                  <strong>EXE onefile sin firmar:</strong> SmartScreen o el antivirus pueden avisar;
+                  <strong>Binario onefile sin firmar:</strong> SmartScreen o el antivirus pueden avisar;
                   descárgalo solo de Releases oficiales y verifica el <code>.sha256</code>. En
                   entornos muy restringidos, usa la instalación con <code>pip</code> o el
                   <code>--onedir</code>.
