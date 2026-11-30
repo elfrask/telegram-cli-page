@@ -27,15 +27,19 @@ src/main.js                 nav móvil, copiar al portapapeles, pestañas, scrol
 public/favicon.svg          favicon
 ```
 
-Todas las páginas son HTML estático con enlaces absolutos (`/docs/...`) porque el sitio se publica
-en el dominio raíz `https://telegram-cli.github.io/`.
+Todas las páginas son HTML estático con **rutas relativas por profundidad** (`docs/...` desde la
+landing, `...` desde `docs/`), porque el sitio se publica como *project page* en
+<https://elfrask.github.io/telegram-cli.github.io/>. La base de Vite es `./` para que funcione igual
+en el subpath, en la raíz de un dominio propio o en local.
 
 ## Despliegue
 
 GitHub Pages se construye desde `dist/` con el workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
 
-1. En **Settings → Pages → Source**, elige **GitHub Actions**.
-2. Cada push a `main` compila y publica el sitio.
+1. En **Settings → Pages → Source**, elige **GitHub Actions** (el workflow también lo fuerza con
+   `gh api PATCH .../pages -f build_type=workflow`, y `configure-pages` usa `enablement: true`).
+2. Cada push a `master` compila y publica el sitio en
+   <https://elfrask.github.io/telegram-cli.github.io/>.
 
 `pnpm-workspace.yaml` fija `nodeLinker: hoisted` para evitar problemas de resolución de módulos ESM
 con los enlaces de pnpm en Windows; el build es idéntico en Linux (CI).

@@ -3,10 +3,11 @@ import { fileURLToPath } from 'node:url'
 
 const page = (name) => fileURLToPath(new URL(name, import.meta.url))
 
-// Sitio multi-página (MPA) vanilla. Se publica en el dominio raíz
-// telegram-cli.github.io, por eso `base: '/'`.
+// Sitio multi-página (MPA) vanilla. Se publica como project page en
+// https://elfrask.github.io/telegram-cli.github.io/ (subpath), así que la base
+// es relativa: funciona igual en el subpath, en la raíz o en un dominio propio.
 export default defineConfig({
-  base: '/',
+  base: './',
   appType: 'mpa',
   build: {
     target: 'es2020',

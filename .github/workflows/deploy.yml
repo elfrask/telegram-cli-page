@@ -35,6 +35,14 @@ jobs:
       - name: Instalar dependencias
         run: pnpm install --frozen-lockfile
 
+      - name: Forzar Pages desde GitHub Actions
+        # El repo estaba en modo legacy (servía el HTML fuente de la rama): lo
+        # pasamos a build_type=workflow para publicar el artefacto de `dist/`
+        # (assets con hash y rutas relativas del subpath del project page).
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method PATCH "repos/${{ github.repository }}/pages" -f build_type=workflow
+
       - name: Compilar el sitio
         run: pnpm build
 
