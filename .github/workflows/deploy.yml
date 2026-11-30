@@ -39,9 +39,17 @@ jobs:
         # El repo estaba en modo legacy (servía el HTML fuente de la rama): lo
         # pasamos a build_type=workflow para publicar el artefacto de `dist/`
         # (assets con hash y rutas relativas del subpath del project page).
+        # OJO: cambiar la config de Pages exige permisos de admin, que el
+        # GITHUB_TOKEN del workflow no tiene (403). Se intenta y, si falla, no
+        # rompe el deploy: el recordatorio de abajo indica el paso manual.
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method PATCH "repos/${{ github.repository }}/pages" -f build_type=workflow
+
+      - name: Recordatorio de Pages
+        if: always()
+        run: echo "::notice title=Pages::Si el deploy falla, cambia Settings → Pages → Source a 'GitHub Actions' (una sola vez)."
 
       - name: Compilar el sitio
         run: pnpm build
