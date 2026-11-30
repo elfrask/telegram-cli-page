@@ -20,6 +20,7 @@ export default defineConfig({
         instalacion: page('./docs/instalacion.html'),
         plugins: page('./docs/plugins.html'),
         cli: page('./docs/cli.html'),
+        deploy_notes: page('./deploy-notes/index.html'),
       },
     },
   },

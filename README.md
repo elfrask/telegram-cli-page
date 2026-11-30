@@ -22,9 +22,10 @@ docs/index.html             índice de documentación
 docs/instalacion.html       instalación del CLI (+ prompt «Pídeselo a tu agente»)
 docs/plugins.html           plugins del túnel DSH/opencode/pi (+ prompt)
 docs/cli.html               comandos, --json, exit codes y pruebas
+deploy-notes/index.html     runbook de despliegue + notas de la release v1.0.0
 src/style.css               sistema de diseño (dark terminal, acento Telegram)
 src/main.js                 nav móvil, copiar al portapapeles, pestañas, scrollspy, terminal
-public/favicon.svg          favicon
+public/favicon.svg          favicon (copia también en favicon.svg para el modo legacy)
 ```
 
 Todas las páginas son HTML estático con **rutas relativas por profundidad** (`docs/...` desde la

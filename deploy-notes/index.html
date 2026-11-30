@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Notas de despliegue — tgc</title>
+    <meta
+      name="description"
+      content="Runbook de despliegue del sitio de telegram-cli y notas de la primera release pública v1.0.0: Pages/Actions, workflows, publicación con tag, verificación e historial del 2026-11-30."
+    />
+    <meta name="theme-color" content="#060a11" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="tgc" />
+    <meta property="og:title" content="Notas de despliegue — tgc" />
+    <meta
+      property="og:description"
+      content="Cómo se publica el sitio y cómo se prepara una release del CLI: workflows, tags, gates y notas de la v1.0.0."
+    />
+    <meta property="og:url" content="https://elfrask.github.io/telegram-cli.github.io/deploy-notes/" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="canonical" href="https://elfrask.github.io/telegram-cli.github.io/deploy-notes/" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../src/style.css" />
+    <script type="module" src="../src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../" aria-label="tgc — inicio">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2AABEE" />
+                <stop offset="1" stop-color="#1C7FC4" />
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#brandGrad)" />
+            <path
+              d="M17 22.5 28 32 17 41.5"
+              fill="none"
+              stroke="#F2FAFF"
+              stroke-width="5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path d="M34 42h13" fill="none" stroke="#F2FAFF" stroke-width="5" stroke-linecap="round" />
+          </svg>
+          <span class="brand-name">tgc</span>
+          <span class="brand-badge">v1.0.0</span>
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Abrir menú"
+        >
+          <svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+          <a href="../">Inicio</a>
+          <a href="../docs/">Docs</a>
+          <a href="../docs/cli.html">CLI</a>
+          <a
+            class="nav-github"
+            href="https://github.com/elfrask/telegram-cli"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+              />
+            </svg>
+            GitHub
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <div class="doc-hero">
+        <div class="container">
+          <nav class="breadcrumbs" aria-label="Miga de pan">
+            <a href="../">Inicio</a>
+            <span class="sep">/</span>
+            <a href="../docs/">Docs</a>
+            <span class="sep">/</span>
+            <span>Notas de despliegue</span>
+          </nav>
+          <h1>Notas de despliegue</h1>
+          <p class="lead">
+            Runbook del sitio y de la primera release pública de <strong>tgc</strong>: cómo se
+            publica esta web en GitHub Pages, cómo se prepara el EXE y qué incluye la
+            <strong>v1.0.0</strong> del 30 de noviembre de 2026.
+          </p>
+          <div class="chip-row">
+            <span class="chip chip--accent">v1.0.0</span>
+            <span class="chip">2026-11-30</span>
+            <span class="chip">GitHub Pages</span>
+            <span class="chip">GitHub Actions</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container doc-layout">
+        <aside class="doc-sidebar" aria-label="Navegación de documentación">
+          <div class="doc-nav-group">
+            <p class="doc-nav-title">Guía</p>
+            <a href="../docs/">Índice</a>
+            <a href="../docs/instalacion.html">Instalación</a>
+            <a href="../docs/plugins.html">Plugins del túnel</a>
+            <a href="../docs/cli.html">CLI</a>
+            <a href="./" aria-current="page">Notas de despliegue</a>
+          </div>
+          <div class="doc-nav-group page-toc-group">
+            <p class="doc-nav-title">En esta página</p>
+            <nav class="page-toc" aria-label="Secciones de esta página">
+              <a href="#estado">Estado actual</a>
+              <a href="#infraestructura">Infraestructura</a>
+              <a href="#despliegue-sitio">Despliegue del sitio</a>
+              <a href="#release">Publicar una release</a>
+              <a href="#verificacion">Verificación</a>
+              <a href="#historial">Historial (2026-11-30)</a>
+              <a href="#version-1-0-0">Notas de la v1.0.0</a>
+              <a href="#troubleshooting">Troubleshooting</a>
+            </nav>
+          </div>
+          <div class="doc-sidebar-note">
+            <p>¿Buscas el EXE publicado?</p>
+            <a
+              class="btn btn-quiet btn-sm"
+              href="https://github.com/elfrask/telegram-cli/releases"
+              target="_blank"
+              rel="noopener"
+            >
+              Ver Releases
+            </a>
+          </div>
+        </aside>
+
+        <div class="doc-main">
+          <article class="doc-article">
+            <section id="estado">
+              <h2>Estado actual</h2>
+              <p>
+                El sitio está publicado como <strong>project page</strong> de la cuenta
+                <code>elfrask</code> y la primera release pública del CLI es la
+                <strong>v1.0.0</strong>. Fecha del despliegue: <strong>2026-11-30</strong>.
+              </p>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Elemento</th>
+                      <th>Valor</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Versión del CLI</td>
+                      <td><code>v1.0.0</code> · primera release pública</td>
+                    </tr>
+                    <tr>
+                      <td>Sitio</td>
+                      <td>
+                        <a
+                          href="https://elfrask.github.io/telegram-cli.github.io/"
+                          target="_blank"
+                          rel="noopener"
+                          >https://elfrask.github.io/telegram-cli.github.io/</a
+                        >
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Repo del sitio</td>
+                      <td><code>elfrask/telegram-cli.github.io</code> · rama <code>master</code></td>
+                    </tr>
+                    <tr>
+                      <td>Publicación</td>
+                      <td>GitHub Actions (<code>deploy.yml</code>) → artefacto <code>dist/</code></td>
+                    </tr>
+                    <tr>
+                      <td>Base de Vite</td>
+                      <td><code>./</code> (relativa, para el subpath del project page)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="callout callout--info">
+                <span class="callout-icon" aria-hidden="true">i</span>
+                <p>
+                  Pages debe publicar desde <strong>GitHub Actions</strong>
+                  (<code>build_type=workflow</code>). Mientras siga en modo <em>legacy</em> (sirve
+                  la rama), el sitio también funciona porque todas las rutas son relativas y el
+                  favicon está en la raíz; aun así, el objetivo es servir el artefacto compilado.
+                </p>
+              </div>
+            </section>
+
+            <section id="infraestructura">
+              <h2>Infraestructura y repos</h2>
+              <p>
+                El proyecto se reparte en dos repositorios. El sitio vive como submódulo
+                <code>site/</code> dentro del repo principal; el puntero del submódulo se actualiza
+                cuando cambia el sitio.
+              </p>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Repositorio</th>
+                      <th>Rama</th>
+                      <th>Rol</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>elfrask/telegram-cli</code></td>
+                      <td><code>master</code></td>
+                      <td>
+                        CLI en Python, tests y empaquetado del EXE. Incluye <code>site/</code> como
+                        submódulo.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><code>elfrask/telegram-cli.github.io</code></td>
+                      <td><code>master</code></td>
+                      <td>Landing, documentación y estas notas. Se publica en GitHub Pages.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Workflow</th>
+                      <th>Disparador</th>
+                      <th>Qué hace</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>ci.yml</code></td>
+                      <td>push a <code>master</code>/<code>main</code> y PR</td>
+                      <td>
+                        <code>py_compile</code> y <code>pytest</code> en Ubuntu y Windows con
+                        Python 3.10 y 3.13, instalando <code>.[full,dev]</code>.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><code>release.yml</code></td>
+                      <td>push de tag <code>v*</code> o <code>workflow_dispatch</code></td>
+                      <td>
+                        Valida tag contra <code>VERSION</code>, tests, build del EXE onefile,
+                        smoke, SHA256 y publicación de la Release (con gate humano).
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><code>deploy.yml</code></td>
+                      <td>push a <code>master</code> del repo del sitio o dispatch</td>
+                      <td>
+                        <code>pnpm install --frozen-lockfile</code> y <code>pnpm build</code>;
+                        sube <code>dist/</code> como artefacto y despliega con
+                        <code>actions/deploy-pages</code>.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section id="despliegue-sitio">
+              <h2>Cómo se despliega el sitio</h2>
+              <p>
+                Cada push a <code>master</code> del repo del sitio dispara
+                <code>.github/workflows/deploy.yml</code>:
+              </p>
+              <ol class="steps">
+                <li>
+                  <p><strong>Instala dependencias reproducibles:</strong> <code>pnpm install --frozen-lockfile</code> con Node 22.</p>
+                </li>
+                <li>
+                  <p><strong>Compila las 6 páginas MPA</strong> con <code>pnpm build</code> (landing, 4 docs y estas notas).</p>
+                </li>
+                <li>
+                  <p><strong>Sube el artefacto</strong> <code>dist/</code> con <code>actions/upload-pages-artifact</code>.</p>
+                </li>
+                <li>
+                  <p><strong>Publica</strong> con <code>actions/deploy-pages</code> en el project page.</p>
+                </li>
+              </ol>
+
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">yaml · deploy.yml (resumen)</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>- run: pnpm install --frozen-lockfile
+- run: pnpm build
+- uses: actions/upload-pages-artifact@v3
+  with:
+    path: dist
+- uses: actions/deploy-pages@v4</code></pre>
+              </div>
+
+              <p>
+                El sitio se sirve bajo <code>/telegram-cli.github.io/</code>, así que la base de
+                Vite es <code>./</code> y las páginas enlazan por profundidad
+                (<code>docs/...</code>, <code>../docs/...</code>). Esto también funciona en la
+                raíz y en un futuro dominio propio.
+              </p>
+
+              <div class="callout callout--warn">
+                <span class="callout-icon" aria-hidden="true">!</span>
+                <p>
+                  <strong>Source de Pages:</strong> Settings → Pages → Source →
+                  <em>GitHub Actions</em>. El workflow intenta forzarlo con
+                  <code>gh api PATCH .../pages -f build_type=workflow</code>, pero el
+                  <code>GITHUB_TOKEN</code> recibe <strong>403</strong> porque cambiar esa
+                  configuración exige permisos de admin: el paso es tolerante
+                  (<code>continue-on-error</code>) y deja un aviso. Si el deploy falla, cambia el
+                  Source una sola vez a mano.
+                </p>
+              </div>
+
+              <p>Para trabajar en local:</p>
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">bash · sitio en local</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>pnpm install
+pnpm dev        # http://localhost:5173
+pnpm build      # genera dist/
+pnpm preview    # sirve dist/</code></pre>
+              </div>
+
+              <p class="table-note">
+                Verificación del subpath sin desplegar: copia <code>dist/</code> a
+                <code>.tmp/pages-sim/telegram-cli.github.io/</code> y sírvelo con
+                <code>python -m http.server</code>; todas las URLs internas deben dar 200.
+              </p>
+            </section>
+
+            <section id="release">
+              <h2>Cómo se publica una release del CLI</h2>
+              <p>
+                Las releases son <strong>controladas</strong>: nunca se publican por un push a una
+                rama, solo por un tag deliberado o un dispatch manual.
+              </p>
+
+              <ol class="steps">
+                <li>
+                  <p>
+                    <strong>Sincroniza la versión</strong> en <code>protocol.py</code> y
+                    <code>pyproject.toml</code>:
+                    <code>python scripts/bump_version.py 1.0.0</code>
+                    (<code>--dry-run</code> para revisar y <code>--check</code> para validar).
+                  </p>
+                </li>
+                <li>
+                  <p><strong>Commit y push</strong> a <code>master</code>; espera el CI en verde.</p>
+                </li>
+                <li>
+                  <p>
+                    <strong>Crea y empuja el tag</strong> <code>v1.0.0</code>. Ese push dispara
+                    <code>release.yml</code>.
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <strong>Build y validación:</strong> tests, instalación de
+                    <code>packaging/requirements-build.txt</code> y <code>.[full,dev]</code>,
+                    EXE onefile con PyInstaller, smoke del EXE y del daemon frozen, SHA256 y
+                    artefacto del run.
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    <strong>Publicación con gate:</strong> el job <code>publish</code> usa el
+                    environment <code>release</code> (reviewers) y crea o actualiza la Release de
+                    forma idempotente con <code>tgc-v1.0.0-windows-x64.exe</code> y su
+                    <code>.sha256</code>.
+                  </p>
+                </li>
+              </ol>
+
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">bash · publicar v1.0.0</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>python scripts/bump_version.py 1.0.0
+git add -A
+git commit -m "release: tgc v1.0.0"
+git push origin master
+
+git tag -a v1.0.0 -m "tgc v1.0.0"
+git push origin v1.0.0</code></pre>
+              </div>
+
+              <p>
+                Alternativa manual: <strong>Actions → Release → Run workflow</strong> con
+                <code>tag=v1.0.0</code> y <code>publish=false</code> para un <em>dry-run</em> (solo
+                artefactos) o <code>publish=true</code> para publicar.
+              </p>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Gate</th>
+                      <th>Dónde</th>
+                      <th>Para qué</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Ruleset de tags <code>v*</code></td>
+                      <td>Settings → Rules</td>
+                      <td>Solo maintainers crean o mueven tags de release.</td>
+                    </tr>
+                    <tr>
+                      <td>Environment <code>release</code></td>
+                      <td>Settings → Environments</td>
+                      <td>Required reviewers antes de crear la Release.</td>
+                    </tr>
+                    <tr>
+                      <td>Tag vs <code>VERSION</code></td>
+                      <td><code>release.yml</code></td>
+                      <td>Evita publicar un EXE con versión distinta al tag.</td>
+                    </tr>
+                    <tr>
+                      <td>Tests + smoke del EXE</td>
+                      <td><code>release.yml</code> (build)</td>
+                      <td>No se publica un binario roto o sin daemon frozen.</td>
+                    </tr>
+                    <tr>
+                      <td>Concurrency <code>release-&lt;tag&gt;</code></td>
+                      <td><code>release.yml</code></td>
+                      <td>Dos runs del mismo tag se serializan; nunca se pisan.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="callout callout--info">
+                <span class="callout-icon" aria-hidden="true">i</span>
+                <p>
+                  El workflow es idempotente: si la Release ya existe, sube los assets con
+                  <code>--clobber</code> y ajusta el flag de prerelease. No canceles un run a mitad
+                  de subida.
+                </p>
+              </div>
+            </section>
+
+            <section id="verificacion">
+              <h2>Verificación</h2>
+              <p>Resultados del despliegue del 2026-11-30:</p>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Comprobación</th>
+                      <th>Resultado</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>CI (<code>ci.yml</code>: Ubuntu/Windows × Python 3.10/3.13)</td>
+                      <td>4/4 en verde</td>
+                    </tr>
+                    <tr>
+                      <td>Suite local</td>
+                      <td><code>python -m pytest -q</code> → 460 tests verdes</td>
+                    </tr>
+                    <tr>
+                      <td>EXE onedir + smoke</td>
+                      <td>15/15 comprobaciones</td>
+                    </tr>
+                    <tr>
+                      <td>Sitio (project page)</td>
+                      <td>páginas, CSS, JS y favicon → 200</td>
+                    </tr>
+                    <tr>
+                      <td>Deploy del sitio</td>
+                      <td>workflow <code>deploy.yml</code> en verde</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">bash · comprobaciones locales</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>python -m pytest -q
+python scripts/build_exe.py --onedir
+python scripts/smoke_exe.py --exe dist/tgc/tgc.exe
+
+# sitio: build + subpath simulado
+pnpm build
+python -m http.server 8099 --directory .tmp/pages-sim</code></pre>
+              </div>
+
+              <p class="table-note">
+                En el sandbox de desarrollo el EXE onefile no se puede ejecutar (el bootloader
+                extrae <code>_MEI*</code> con permisos solo-owner); por eso el smoke local usa
+                <code>--onedir</code> y el onefile se valida en CI (<code>windows-latest</code>).
+              </p>
+            </section>
+
+            <section id="historial">
+              <h2>Historial del despliegue (2026-11-30)</h2>
+              <p>
+                Correcciones aplicadas durante la jornada para dejar el CLI y el sitio publicables:
+              </p>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Área</th>
+                      <th>Corrección</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Workflows</td>
+                      <td>
+                        <code>runner.temp</code> no está permitido en el <code>env</code> de un job:
+                        <code>TGC_HOME</code> pasó a usar <code>${{ github.workspace }}</code> y los
+                        workflows arrancan.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>CI</td>
+                      <td>
+                        Instalación de <code>.[full,dev]</code> para que los extras
+                        (crypto/PNG/YAML/rich) no oculten regresiones.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Túnel</td>
+                      <td>
+                        <code>tunnel stop</code> mataba el bridge sin enviar <code>detach</code> y no
+                        liberaba <code>TUNNEL_MAX_OPEN</code>; ahora cierra limpio y libera el cupo.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Tests</td>
+                      <td>
+                        Estabilizados los de backup (permisos/backups), túnel
+                        (detach/stop) y <code>ask</code> (timeouts/cancelación).
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Sitio</td>
+                      <td>
+                        Adaptado a project page: <code>base: './'</code>, rutas relativas por
+                        profundidad, canonical/og:url y favicon también en la raíz.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Deploy del sitio</td>
+                      <td>
+                        El PATCH automático de Pages (<code>build_type=workflow</code>) devuelve 403
+                        con <code>GITHUB_TOKEN</code>; el paso es tolerante y deja un recordatorio
+                        para el cambio manual.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="callout callout--ok">
+                <span class="callout-icon" aria-hidden="true">✓</span>
+                <p>
+                  Con estas correcciones se publicó la <strong>primera release pública v1.0.0</strong>
+                  del CLI y el sitio quedó accesible en el project page.
+                </p>
+              </div>
+            </section>
+
+            <section id="version-1-0-0">
+              <h2>Notas de la versión 1.0.0</h2>
+              <p>
+                Primera release pública de <code>tgc</code>, publicada el <strong>2026-11-30</strong>.
+                Convierte a un agente en un bot de Telegram privado sin servidores propios ni
+                puertos abiertos.
+              </p>
+
+              <h3>Highlights</h3>
+              <ul>
+                <li>
+                  <strong>Autenticación en dos pasos:</strong> <code>tgc set token</code> guarda el
+                  bot en <code>key.token</code> y <code>tgc login</code> vincula tu cuenta como
+                  owner en <code>secrets.json</code>.
+                </li>
+                <li>
+                  <strong>Mensajes y archivos:</strong> <code>tgc send</code> con texto, fotos,
+                  vídeos, audio y documentos; el texto largo se divide solo.
+                </li>
+                <li>
+                  <strong>Preguntas con espera:</strong> botones, texto libre y cancelar; varias
+                  preguntas encadenadas con <code>--next</code>.
+                </li>
+                <li>
+                  <strong>Menús y formularios:</strong> navegación con «Atrás»/«Cancelar» editando
+                  el mismo mensaje y validación con resumen.
+                </li>
+                <li>
+                  <strong>Notificaciones e inbox:</strong> <code>tgc notify</code> con plantillas y
+                  archivos que el owner envía al bot.
+                </li>
+                <li>
+                  <strong>Túnel en vivo:</strong> espeja una sesión de DeepSeek Harness, opencode o
+                  pi en Telegram con <code>/tgc-tunnel</code> y <code>/tgc-status</code>,
+                  <code>/tgc-cancel</code>, <code>/tgc-detach</code>.
+                </li>
+                <li>
+                  <strong>Capturas:</strong> <code>tgc screenshot</code> guarda en
+                  <code>$captures</code> sin dependencias extra.
+                </li>
+                <li>
+                  <strong>Plugins:</strong> <code>tgc plug-install</code> y
+                  <code>tgc plug-list</code> para los plugins del túnel.
+                </li>
+              </ul>
+
+              <h3>Instalación</h3>
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">bash · desde el repositorio</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>git clone https://github.com/elfrask/telegram-cli.git
+cd telegram-cli
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+. .venv/bin/activate
+pip install -e ".[full]"
+tgc version</code></pre>
+              </div>
+
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">powershell · EXE de Windows</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code># descarga tgc-v1.0.0-windows-x64.exe desde GitHub Releases
+# y verifica el .sha256 publicado junto al asset
+Get-FileHash .\tgc-v1.0.0-windows-x64.exe -Algorithm SHA256
+.\tgc-v1.0.0-windows-x64.exe version</code></pre>
+              </div>
+
+              <h3>Assets de la release</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Asset</th>
+                      <th>Contenido</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>tgc-v1.0.0-windows-x64.exe</code></td>
+                      <td>EXE onefile para Windows x64 (PyInstaller; sin firmar).</td>
+                    </tr>
+                    <tr>
+                      <td><code>tgc-v1.0.0-windows-x64.exe.sha256</code></td>
+                      <td>Hash SHA256 para verificar la descarga.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>Requisitos</h3>
+              <ul>
+                <li><strong>Python ≥ 3.10</strong> (probado en 3.13) en Windows, Linux y macOS.</li>
+                <li>Un bot creado en <strong>@BotFather</strong> y su token.</li>
+                <li>
+                  Opcionales: <code>cryptography</code> (cifrado/LAN), <code>Pillow</code> (QR PNG),
+                  <code>PyYAML</code> (specs YAML) y <code>rich</code> (salida con color). El
+                  runtime no tiene dependencias obligatorias.
+                </li>
+                <li>Sin servidores propios ni puertos abiertos: solo la Bot API de Telegram.</li>
+              </ul>
+
+              <h3>Limitaciones conocidas</h3>
+              <div class="callout callout--warn">
+                <span class="callout-icon" aria-hidden="true">!</span>
+                <p>
+                  <strong>EXE onefile sin firmar:</strong> SmartScreen o el antivirus pueden avisar;
+                  descárgalo solo de Releases oficiales y verifica el <code>.sha256</code>. En
+                  entornos muy restringidos, usa la instalación con <code>pip</code> o el
+                  <code>--onedir</code>.
+                </p>
+              </div>
+              <ul>
+                <li>
+                  <strong>Pages es un project page:</strong> la URL es
+                  <code>/telegram-cli.github.io/</code>, no un dominio raíz.
+                </li>
+                <li>
+                  <strong>Un túnel por sesión</strong> de agente (hasta 3 túneles simultáneos por
+                  daemon); desde Telegram el túnel admite solo texto.
+                </li>
+                <li>
+                  <strong>Solo el owner</strong> puede interactuar con el bot; los grupos están
+                  desactivados por defecto.
+                </li>
+                <li>
+                  El bot necesita el daemon local: Telegram solo permite una conexión
+                  <code>getUpdates</code> por bot.
+                </li>
+              </ul>
+            </section>
+
+            <section id="troubleshooting">
+              <h2>Troubleshooting</h2>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Síntoma</th>
+                      <th>Causa probable</th>
+                      <th>Solución</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>El deploy de Pages falla o sirve la rama</td>
+                      <td>Pages no está en <code>build_type=workflow</code></td>
+                      <td>
+                        Settings → Pages → Source = <em>GitHub Actions</em> (una sola vez). El
+                        PATCH automático da 403 sin permisos de admin.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Release falla con «Version desincronizada»</td>
+                      <td>El tag no coincide con <code>VERSION</code></td>
+                      <td>
+                        <code>python scripts/bump_version.py X.Y.Z</code>, commit y rehaz el tag
+                        (<code>--check</code> valida sin escribir).
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Falla el smoke del EXE</td>
+                      <td>Entorno del daemon frozen o bootloader</td>
+                      <td>
+                        <code>python scripts/smoke_exe.py --exe dist/tgc/tgc.exe</code>; prueba
+                        <code>--onedir</code> y revisa <code>$TGC_HOME/logs/daemon.log</code>.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>El sitio se ve sin estilos o con 404</td>
+                      <td>Base o rutas absolutas</td>
+                      <td>
+                        Mantén <code>base: './'</code> y enlaces relativos; prueba el subpath
+                        simulado con <code>python -m http.server</code>.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Assets 404 justo después de desplegar</td>
+                      <td>Build antiguo o favicon fuera de la raíz</td>
+                      <td>
+                        Re-ejecuta <code>deploy.yml</code>; el favicon vive en
+                        <code>site/favicon.svg</code> y en <code>public/</code>.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Release duplicada o assets viejos</td>
+                      <td>Re-run del mismo tag</td>
+                      <td>
+                        El workflow es idempotente (<code>--clobber</code>) y
+                        <code>concurrency</code> serializa los runs.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <div class="pager">
+              <a href="../docs/cli.html">
+                <span class="pg-dir">← Anterior</span>
+                <span class="pg-name">CLI</span>
+              </a>
+              <a class="pg-next" href="../docs/">
+                <span class="pg-dir">Siguiente →</span>
+                <span class="pg-name">Índice de documentación</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-main">
+          <div class="footer-brand">
+            <a class="brand" href="../" aria-label="tgc — inicio">
+              <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+                <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#brandGrad)" />
+                <path
+                  d="M17 22.5 28 32 17 41.5"
+                  fill="none"
+                  stroke="#F2FAFF"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M34 42h13"
+                  fill="none"
+                  stroke="#F2FAFF"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span class="brand-name">tgc</span>
+            </a>
+            <p>
+              Un CLI en Python que convierte a tu agente en un bot de Telegram privado. Sin
+              servidores, sin abrir puertos y solo con la stdlib.
+            </p>
+            <span class="footer-status">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              v1.0.0 · MIT · Windows / Linux / macOS
+            </span>
+          </div>
+
+          <div class="footer-col">
+            <h2>Producto</h2>
+            <ul>
+              <li><a href="../docs/instalacion.html">Instalación</a></li>
+              <li><a href="../docs/plugins.html">Plugins del túnel</a></li>
+              <li><a href="../docs/cli.html">Referencia del CLI</a></li>
+              <li><a href="../docs/cli.html#pruebas">Pruebas</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h2>Documentación</h2>
+            <ul>
+              <li><a href="../docs/">Índice de docs</a></li>
+              <li><a href="../docs/cli.html#autenticacion">Autenticación</a></li>
+              <li><a href="../docs/cli.html#agentes">Para agentes</a></li>
+              <li><a href="../docs/plugins.html#pidelo-a-tu-agente">Pídeselo a tu agente</a></li>
+              <li><a href="./">Notas de despliegue</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h2>Proyecto</h2>
+            <ul>
+              <li>
+                <a href="https://github.com/elfrask/telegram-cli" target="_blank" rel="noopener">
+                  GitHub
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/elfrask/telegram-cli/releases"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Releases
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/elfrask/telegram-cli/issues"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Issues
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/elfrask/telegram-cli/blob/master/LICENSE"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Licencia MIT
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>
+            © 2026 elfrask <span class="dot-sep">·</span> MIT
+            <span class="dot-sep">·</span> Hecho con Vite y CSS propio, sin analytics.
+          </span>
+          <span><a href="#">Volver arriba ↑</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
