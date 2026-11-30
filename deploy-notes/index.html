@@ -137,11 +137,11 @@
             <p>¿Buscas el EXE publicado?</p>
             <a
               class="btn btn-quiet btn-sm"
-              href="https://github.com/elfrask/telegram-cli/releases"
+              href="https://github.com/elfrask/telegram-cli/releases/tag/v1.0.0"
               target="_blank"
               rel="noopener"
             >
-              Ver Releases
+              Ver v1.0.0
             </a>
           </div>
         </aside>
@@ -152,8 +152,9 @@
               <h2>Estado actual</h2>
               <p>
                 El sitio está publicado como <strong>project page</strong> de la cuenta
-                <code>elfrask</code> y la primera release pública del CLI es la
-                <strong>v1.0.0</strong>. Fecha del despliegue: <strong>2026-11-30</strong>.
+                <code>elfrask</code> y la primera release pública del CLI, la
+                <strong>v1.0.0</strong>, está publicada desde el <strong>2026-11-30</strong> con sus
+                assets y checksum.
               </p>
 
               <div class="table-wrap">
@@ -168,6 +169,41 @@
                     <tr>
                       <td>Versión del CLI</td>
                       <td><code>v1.0.0</code> · primera release pública</td>
+                    </tr>
+                    <tr>
+                      <td>Release publicada</td>
+                      <td>
+                        <a
+                          href="https://github.com/elfrask/telegram-cli/releases/tag/v1.0.0"
+                          target="_blank"
+                          rel="noopener"
+                          >github.com/elfrask/telegram-cli/releases/tag/v1.0.0</a
+                        >
+                        · 2026-11-30 17:50 UTC
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Assets</td>
+                      <td>
+                        <code>tgc-v1.0.0-windows-x64.exe</code> (19,7 MiB) +
+                        <code>.sha256</code>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>SHA-256 del EXE</td>
+                      <td><code>fafd99d32f26b70188a017d941205bac85ba60dc7beee5b92b526ab9168f36da</code></td>
+                    </tr>
+                    <tr>
+                      <td>Workflow de release</td>
+                      <td>
+                        <a
+                          href="https://github.com/elfrask/telegram-cli/actions/runs/46477130797"
+                          target="_blank"
+                          rel="noopener"
+                          >run 46477130797</a
+                        >
+                        · build + publish en verde
+                      </td>
                     </tr>
                     <tr>
                       <td>Sitio</td>
@@ -493,6 +529,13 @@ git push origin v1.0.0</code></pre>
                       <td>15/15 comprobaciones</td>
                     </tr>
                     <tr>
+                      <td>Release v1.0.0 (<code>release.yml</code>)</td>
+                      <td>
+                        build + <code>publish</code> en verde · EXE 19,7 MiB y
+                        <code>.sha256</code> adjuntos
+                      </td>
+                    </tr>
+                    <tr>
                       <td>Sitio (project page)</td>
                       <td>páginas, CSS, JS y favicon → 200</td>
                     </tr>
@@ -577,11 +620,21 @@ python -m http.server 8099 --directory .tmp/pages-sim</code></pre>
                       </td>
                     </tr>
                     <tr>
+                      <td>Release</td>
+                      <td>
+                        El primer run del tag falló en <code>publish</code> con
+                        <code>fatal: not a git repository</code>: <code>gh release</code> necesita
+                        contexto git. Se añadió <code>actions/checkout</code> al job y se republicó
+                        con <code>workflow_dispatch publish=true</code>; el tag se mantuvo en
+                        <code>v1.0.0</code>.
+                      </td>
+                    </tr>
+                    <tr>
                       <td>Deploy del sitio</td>
                       <td>
                         El PATCH automático de Pages (<code>build_type=workflow</code>) devuelve 403
                         con <code>GITHUB_TOKEN</code>; el paso es tolerante y deja un recordatorio
-                        para el cambio manual.
+                        para el cambio manual (ya aplicado).
                       </td>
                     </tr>
                   </tbody>
@@ -681,15 +734,30 @@ Get-FileHash .\tgc-v1.0.0-windows-x64.exe -Algorithm SHA256
                   <tbody>
                     <tr>
                       <td><code>tgc-v1.0.0-windows-x64.exe</code></td>
-                      <td>EXE onefile para Windows x64 (PyInstaller; sin firmar).</td>
+                      <td>
+                        EXE onefile para Windows x64 (PyInstaller; sin firmar) · 20.636.396 B
+                        (~19,7 MiB).
+                      </td>
                     </tr>
                     <tr>
                       <td><code>tgc-v1.0.0-windows-x64.exe.sha256</code></td>
-                      <td>Hash SHA256 para verificar la descarga.</td>
+                      <td>Hash SHA256 para verificar la descarga · 93 B.</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
+
+              <p class="table-note">
+                SHA-256 del EXE:
+                <code>fafd99d32f26b70188a017d941205bac85ba60dc7beee5b92b526ab9168f36da</code>.
+                El asset <code>.sha256</code> contiene el mismo hash; descarga ambos desde
+                <a
+                  href="https://github.com/elfrask/telegram-cli/releases/tag/v1.0.0"
+                  target="_blank"
+                  rel="noopener"
+                  >la Release v1.0.0</a
+                >.
+              </p>
 
               <h3>Requisitos</h3>
               <ul>
