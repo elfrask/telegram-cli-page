@@ -1,4 +1,4 @@
-# telegram-cli.github.io
+# telegram-cli-page
 
 Sitio oficial de **telegram-cli (`tgc`)**: landing y documentación en español, construido con
 [Vite](https://vite.dev/) (MPA vanilla, CSS y JS propios, sin fuentes ni CDNs externos).
@@ -30,7 +30,7 @@ public/favicon.svg          favicon (copia también en favicon.svg para el modo 
 
 Todas las páginas son HTML estático con **rutas relativas por profundidad** (`docs/...` desde la
 landing, `...` desde `docs/`), porque el sitio se publica como *project page* en
-<https://elfrask.github.io/telegram-cli.github.io/>. La base de Vite es `./` para que funcione igual
+<https://elfrask.github.io/telegram-cli-page/>. La base de Vite es `./` para que funcione igual
 en el subpath, en la raíz de un dominio propio o en local.
 
 ## Despliegue
@@ -40,7 +40,7 @@ GitHub Pages se construye desde `dist/` con el workflow [`.github/workflows/depl
 1. En **Settings → Pages → Source**, elige **GitHub Actions** (el workflow también lo fuerza con
    `gh api PATCH .../pages -f build_type=workflow`, y `configure-pages` usa `enablement: true`).
 2. Cada push a `master` compila y publica el sitio en
-   <https://elfrask.github.io/telegram-cli.github.io/>.
+   <https://elfrask.github.io/telegram-cli-page/>.
 
 `pnpm-workspace.yaml` fija `nodeLinker: hoisted` para evitar problemas de resolución de módulos ESM
 con los enlaces de pnpm en Windows; el build es idéntico en Linux (CI).

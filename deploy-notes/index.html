@@ -16,9 +16,9 @@
       property="og:description"
       content="Cómo se publica el sitio y cómo se prepara una release del CLI: workflows, tags, gates y notas de la v1.0.0."
     />
-    <meta property="og:url" content="https://elfrask.github.io/telegram-cli.github.io/deploy-notes/" />
+    <meta property="og:url" content="https://elfrask.github.io/telegram-cli-page/deploy-notes/" />
     <meta name="twitter:card" content="summary" />
-    <link rel="canonical" href="https://elfrask.github.io/telegram-cli.github.io/deploy-notes/" />
+    <link rel="canonical" href="https://elfrask.github.io/telegram-cli-page/deploy-notes/" />
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../src/style.css" />
     <script type="module" src="../src/main.js"></script>
@@ -210,16 +210,16 @@
                       <td>Sitio</td>
                       <td>
                         <a
-                          href="https://elfrask.github.io/telegram-cli.github.io/"
+                          href="https://elfrask.github.io/telegram-cli-page/"
                           target="_blank"
                           rel="noopener"
-                          >https://elfrask.github.io/telegram-cli.github.io/</a
+                          >https://elfrask.github.io/telegram-cli-page/</a
                         >
                       </td>
                     </tr>
                     <tr>
                       <td>Repo del sitio</td>
-                      <td><code>elfrask/telegram-cli.github.io</code> · rama <code>master</code></td>
+                      <td><code>elfrask/telegram-cli-page</code> · rama <code>master</code></td>
                     </tr>
                     <tr>
                       <td>Publicación</td>
@@ -271,7 +271,7 @@
                       </td>
                     </tr>
                     <tr>
-                      <td><code>elfrask/telegram-cli.github.io</code></td>
+                      <td><code>elfrask/telegram-cli-page</code></td>
                       <td><code>master</code></td>
                       <td>Landing, documentación y estas notas. Se publica en GitHub Pages.</td>
                     </tr>
@@ -354,7 +354,7 @@
               </div>
 
               <p>
-                El sitio se sirve bajo <code>/telegram-cli.github.io/</code>, así que la base de
+                El sitio se sirve bajo <code>/telegram-cli-page/</code>, así que la base de
                 Vite es <code>./</code> y las páginas enlazan por profundidad
                 (<code>docs/...</code>, <code>../docs/...</code>). Esto también funciona en la
                 raíz y en un futuro dominio propio.
@@ -387,7 +387,7 @@ pnpm preview    # sirve dist/</code></pre>
 
               <p class="table-note">
                 Verificación del subpath sin desplegar: copia <code>dist/</code> a
-                <code>.tmp/pages-sim/telegram-cli.github.io/</code> y sírvelo con
+                <code>.tmp/pages-sim/telegram-cli-page/</code> y sírvelo con
                 <code>python -m http.server</code>; todas las URLs internas deben dar 200.
               </p>
             </section>
@@ -812,7 +812,7 @@ Get-FileHash .\tgc-v1.0.0-windows-x64.exe -Algorithm SHA256
               <ul>
                 <li>
                   <strong>Pages es un project page:</strong> la URL es
-                  <code>/telegram-cli.github.io/</code>, no un dominio raíz.
+                  <code>/telegram-cli-page/</code>, no un dominio raíz.
                 </li>
                 <li>
                   <strong>Un túnel por sesión</strong> de agente (hasta 3 túneles simultáneos por
