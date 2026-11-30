@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Documentación — tgc</title>
+    <meta
+      name="description"
+      content="Documentación de telegram-cli (tgc): instalación del CLI, plugins del túnel para DSH/opencode/pi, comandos, modo --json y pruebas."
+    />
+    <meta name="theme-color" content="#060a11" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="tgc" />
+    <meta property="og:title" content="Documentación — tgc" />
+    <meta
+      property="og:description"
+      content="Instalación, plugins del túnel y referencia del CLI de telegram-cli."
+    />
+    <meta property="og:url" content="https://telegram-cli.github.io/docs/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label="tgc — inicio">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2AABEE" />
+                <stop offset="1" stop-color="#1C7FC4" />
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#brandGrad)" />
+            <path
+              d="M17 22.5 28 32 17 41.5"
+              fill="none"
+              stroke="#F2FAFF"
+              stroke-width="5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path d="M34 42h13" fill="none" stroke="#F2FAFF" stroke-width="5" stroke-linecap="round" />
+          </svg>
+          <span class="brand-name">tgc</span>
+          <span class="brand-badge">v1.3</span>
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Abrir menú"
+        >
+          <svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+          <a href="/">Inicio</a>
+          <a href="/docs/" aria-current="page">Docs</a>
+          <a href="/docs/cli.html">CLI</a>
+          <a
+            class="nav-github"
+            href="https://github.com/elfrask/telegram-cli"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+              />
+            </svg>
+            GitHub
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <div class="doc-hero">
+        <div class="container">
+          <nav class="breadcrumbs" aria-label="Miga de pan">
+            <a href="/">Inicio</a>
+            <span class="sep">/</span>
+            <span>Docs</span>
+          </nav>
+          <h1>Documentación</h1>
+          <p class="lead">
+            Guía breve y práctica de <strong>telegram-cli</strong>: instala el CLI, espeja tu sesión
+            de agente en Telegram y aprende los comandos que usarás a diario.
+          </p>
+          <div class="chip-row">
+            <span class="chip chip--accent">v1.3</span>
+            <span class="chip">Español</span>
+            <span class="chip">Windows · Linux · macOS</span>
+            <span class="chip">Python ≥ 3.10</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container doc-layout">
+        <aside class="doc-sidebar" aria-label="Navegación de documentación">
+          <div class="doc-nav-group">
+            <p class="doc-nav-title">Guía</p>
+            <a href="/docs/" aria-current="page">Índice</a>
+            <a href="/docs/instalacion.html">Instalación</a>
+            <a href="/docs/plugins.html">Plugins del túnel</a>
+            <a href="/docs/cli.html">CLI</a>
+          </div>
+          <div class="doc-nav-group page-toc-group">
+            <p class="doc-nav-title">En esta página</p>
+            <nav class="page-toc" aria-label="Secciones de esta página">
+              <a href="#empieza">Empieza por aquí</a>
+              <a href="#que-es">Qué es tgc</a>
+              <a href="#requisitos">Requisitos</a>
+              <a href="#autenticacion">Autenticación en dos pasos</a>
+              <a href="#para-agentes">Vas a pedírselo a un agente</a>
+            </nav>
+          </div>
+          <div class="doc-sidebar-note">
+            <p>¿Buscas un comando concreto?</p>
+            <a class="btn btn-quiet btn-sm" href="/docs/cli.html#comandos">Referencia del CLI</a>
+          </div>
+        </aside>
+
+        <div class="doc-main">
+          <article class="doc-article">
+            <section id="empieza">
+              <h2>Empieza por aquí</h2>
+              <p>
+                Si es tu primera vez con <code>tgc</code>, sigue este orden: instala el CLI, guarda
+                el token de tu bot y vincula tu cuenta. Después ya puedes usarlo desde cualquier
+                agente.
+              </p>
+
+              <div class="doc-cards">
+                <a class="doc-card" href="/docs/instalacion.html">
+                  <span class="doc-card-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+                    </svg>
+                  </span>
+                  <h3>Instalación</h3>
+                  <p>
+                    venv + pip, el EXE de Windows, extras opcionales y el prompt para que tu agente
+                    lo instale y verifique.
+                  </p>
+                  <span class="doc-card-go">
+                    Ver guía
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                  </span>
+                </a>
+
+                <a class="doc-card" href="/docs/plugins.html">
+                  <span class="doc-card-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="12" cy="12" r="2" />
+                      <path
+                        d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"
+                      />
+                    </svg>
+                  </span>
+                  <h3>Plugins del túnel</h3>
+                  <p>
+                    Espeja la sesión de DSH, opencode o pi en Telegram con
+                    <code>/tgc-tunnel</code> y sigue el trabajo desde el móvil.
+                  </p>
+                  <span class="doc-card-go">
+                    Ver guía
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                  </span>
+                </a>
+
+                <a class="doc-card" href="/docs/cli.html">
+                  <span class="doc-card-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 17l6-6-6-6M12 19h8" />
+                    </svg>
+                  </span>
+                  <h3>CLI</h3>
+                  <p>
+                    Autenticación, comandos esenciales con ejemplos, contrato <code>--json</code> y
+                    cómo probar todo sin red.
+                  </p>
+                  <span class="doc-card-go">
+                    Ver guía
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                  </span>
+                </a>
+              </div>
+            </section>
+
+            <section id="que-es">
+              <h2>Qué es tgc</h2>
+              <p>
+                <code>tgc</code> es un CLI en Python que le da a cualquier agente —Claude Code,
+                Codex, DeepSeek Harness, opencode, pi, scripts autónomos o cron— un canal
+                <strong>privado</strong> para hablar contigo desde Telegram: mensajes y archivos,
+                preguntas con espera, menús, formularios, notificaciones y un inbox de archivos
+                recibidos.
+              </p>
+              <p>
+                No hay servidores propios ni webhooks públicos: la Bot API de Telegram hace de
+                puente y un <strong>daemon local</strong> mantiene una única conexión
+                <code>getUpdates</code> por bot. Los comandos <code>tgc</code> son clientes efímeros
+                que se comunican con el daemon por IPC en <code>127.0.0.1</code>.
+              </p>
+              <div class="callout callout--info">
+                <span class="callout-icon" aria-hidden="true">i</span>
+                <p>
+                  El bot solo atiende al <code>user_id</code> que completó <code>tgc login</code>.
+                  No es un bot público: grupos y terceros se ignoran por defecto.
+                </p>
+              </div>
+            </section>
+
+            <section id="requisitos">
+              <h2>Requisitos</h2>
+              <ul>
+                <li>
+                  <strong>Python 3.10 o superior</strong> (probado en 3.13; Windows, Linux y macOS).
+                  Sin dependencias obligatorias: todo es stdlib.
+                </li>
+                <li>
+                  Un <strong>bot creado en @BotFather</strong> con su token
+                  (<code>/newbot</code>).
+                </li>
+                <li>
+                  Opcionales, con degradación avisada: <code>cryptography</code> (cifrado y LAN),
+                  <code>Pillow</code> (QR en PNG), <code>PyYAML</code> (specs <code>.yaml</code>) y
+                  <code>rich</code> (color y tablas).
+                </li>
+                <li>
+                  Nada de servidor ni de abrir puertos. En Windows puedes usar el EXE autocontenido
+                  si no quieres instalar Python.
+                </li>
+              </ul>
+            </section>
+
+            <section id="autenticacion">
+              <h2>Autenticación en dos pasos</h2>
+              <p>
+                <code>tgc</code> separa <strong>el bot que envía</strong> del
+                <strong>usuario que recibe</strong>, en dos archivos distintos bajo
+                <code>~/.tgc</code> (configurable con <code>TGC_HOME</code> o <code>--home</code>).
+              </p>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Archivo</th>
+                      <th>Qué guarda</th>
+                      <th>Comando</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>~/.tgc/key.token</code></td>
+                      <td>Token del bot (texto plano 0600 o cifrado AES-256-GCM)</td>
+                      <td><code>tgc set token</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>~/.tgc/secrets.json</code></td>
+                      <td>Sesión: owner, bot, api_base y pairing. <strong>Nunca el token</strong></td>
+                      <td><code>tgc login</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">bash · una sola vez</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>tgc set token --encrypt   # token de @BotFather → key.token
+tgc login                 # deep link + código + QR → secrets.json
+tgc status --json         # comprobar sesión y daemon</code></pre>
+              </div>
+
+              <div class="callout callout--warn">
+                <span class="callout-icon" aria-hidden="true">!</span>
+                <p>
+                  <strong>El código de login es de un solo uso:</strong> caduca en 10 minutos,
+                  admite 5 intentos y un segundo <code>tgc login</code> falla con exit 9 salvo que
+                  uses <code>--force</code> (que antes deja una copia en
+                  <code>~/.tgc/backups/</code>).
+                </p>
+              </div>
+
+              <p>
+                Si ya estás logueado y quieres cambiar de cuenta: <code>tgc logout</code> borra la
+                sesión y conserva el token; <code>tgc logout --all</code> borra ambos.
+              </p>
+            </section>
+
+            <section id="para-agentes">
+              <h2>Vas a pedírselo a un agente</h2>
+              <p>
+                Las guías de <a href="/docs/instalacion.html#pidelo-a-tu-agente">instalación</a> y de
+                <a href="/docs/plugins.html#pidelo-a-tu-agente">plugins</a> incluyen un bloque
+                <strong>«Pídeselo a tu agente»</strong>: un prompt copiable para pegar en Claude
+                Code, Codex, DeepSeek Harness u opencode, donde tu agente instala, configura y
+                verifica <code>tgc</code> sin pedirte el token por el chat.
+              </p>
+              <p>
+                Para que el agente descubra la superficie completa del CLI en tiempo de ejecución,
+                pásale esta orden:
+              </p>
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">bash · catálogo para agentes</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>tgc capabilities --json</code></pre>
+              </div>
+              <p>
+                Es la fuente de verdad de comandos, flags, ejemplos, esquemas de salida y exit codes.
+                La skill empaquetada (<code>tgc skill --print</code>) solo lo explica.
+              </p>
+            </section>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-main">
+          <div class="footer-brand">
+            <a class="brand" href="/" aria-label="tgc — inicio">
+              <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+                <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#brandGrad)" />
+                <path
+                  d="M17 22.5 28 32 17 41.5"
+                  fill="none"
+                  stroke="#F2FAFF"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M34 42h13"
+                  fill="none"
+                  stroke="#F2FAFF"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span class="brand-name">tgc</span>
+            </a>
+            <p>
+              Un CLI en Python que convierte a tu agente en un bot de Telegram privado. Sin
+              servidores, sin abrir puertos y solo con la stdlib.
+            </p>
+            <span class="footer-status">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              v1.3 · MIT · Windows / Linux / macOS
+            </span>
+          </div>
+
+          <div class="footer-col">
+            <h2>Producto</h2>
+            <ul>
+              <li><a href="/docs/instalacion.html">Instalación</a></li>
+              <li><a href="/docs/plugins.html">Plugins del túnel</a></li>
+              <li><a href="/docs/cli.html">Referencia del CLI</a></li>
+              <li><a href="/docs/cli.html#pruebas">Pruebas</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h2>Documentación</h2>
+            <ul>
+              <li><a href="/docs/">Índice de docs</a></li>
+              <li><a href="/docs/cli.html#autenticacion">Autenticación</a></li>
+              <li><a href="/docs/cli.html#agentes">Para agentes</a></li>
+              <li><a href="/docs/plugins.html#pidelo-a-tu-agente">Pídeselo a tu agente</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h2>Proyecto</h2>
+            <ul>
+              <li>
+                <a href="https://github.com/elfrask/telegram-cli" target="_blank" rel="noopener">
+                  GitHub
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/elfrask/telegram-cli/releases"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Releases
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/elfrask/telegram-cli/issues"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Issues
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/elfrask/telegram-cli/blob/master/LICENSE"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Licencia MIT
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>
+            © 2026 elfrask <span class="dot-sep">·</span> MIT
+            <span class="dot-sep">·</span> Hecho con Vite y CSS propio, sin analytics.
+          </span>
+          <span><a href="#">Volver arriba ↑</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

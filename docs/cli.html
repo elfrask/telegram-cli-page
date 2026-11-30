@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CLI — Documentación de tgc</title>
+    <meta
+      name="description"
+      content="Referencia del CLI de telegram-cli: autenticación en dos pasos, send, ask --next, notify, menu, form, inbox, tunnel, screenshot, modo --json, exit codes y pruebas."
+    />
+    <meta name="theme-color" content="#060a11" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="tgc" />
+    <meta property="og:title" content="CLI — Documentación de tgc" />
+    <meta
+      property="og:description"
+      content="Comandos reales, recetas, contrato JSON para agentes y cómo probar tgc sin red."
+    />
+    <meta property="og:url" content="https://telegram-cli.github.io/docs/cli.html" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label="tgc — inicio">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2AABEE" />
+                <stop offset="1" stop-color="#1C7FC4" />
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#brandGrad)" />
+            <path
+              d="M17 22.5 28 32 17 41.5"
+              fill="none"
+              stroke="#F2FAFF"
+              stroke-width="5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path d="M34 42h13" fill="none" stroke="#F2FAFF" stroke-width="5" stroke-linecap="round" />
+          </svg>
+          <span class="brand-name">tgc</span>
+          <span class="brand-badge">v1.3</span>
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Abrir menú"
+        >
+          <svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+          <a href="/">Inicio</a>
+          <a href="/docs/">Docs</a>
+          <a href="/docs/cli.html" aria-current="page">CLI</a>
+          <a
+            class="nav-github"
+            href="https://github.com/elfrask/telegram-cli"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+              />
+            </svg>
+            GitHub
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <div class="doc-hero">
+        <div class="container">
+          <nav class="breadcrumbs" aria-label="Miga de pan">
+            <a href="/">Inicio</a>
+            <span class="sep">/</span>
+            <a href="/docs/">Docs</a>
+            <span class="sep">/</span>
+            <span>CLI</span>
+          </nav>
+          <h1>CLI</h1>
+          <p class="lead">
+            Uso real por línea de comandos: autenticación en dos pasos, comandos esenciales con
+            ejemplos, contrato <code>--json</code> para agentes y cómo probarlo todo sin red.
+          </p>
+          <div class="chip-row">
+            <span class="chip chip--accent">v1.3</span>
+            <span class="chip">--json</span>
+            <span class="chip">exit codes estables</span>
+            <span class="chip">Python ≥ 3.10</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container doc-layout">
+        <aside class="doc-sidebar" aria-label="Navegación de documentación">
+          <div class="doc-nav-group">
+            <p class="doc-nav-title">Guía</p>
+            <a href="/docs/">Índice</a>
+            <a href="/docs/instalacion.html">Instalación</a>
+            <a href="/docs/plugins.html">Plugins del túnel</a>
+            <a href="/docs/cli.html" aria-current="page">CLI</a>
+          </div>
+          <div class="doc-nav-group page-toc-group">
+            <p class="doc-nav-title">En esta página</p>
+            <nav class="page-toc" aria-label="Secciones de esta página">
+              <a href="#convenciones">Convenciones</a>
+              <a href="#autenticacion">Autenticación en dos pasos</a>
+              <a href="#comandos">Comandos esenciales</a>
+              <a href="#recetas">Recetas</a>
+              <a href="#agentes">Modo --json para agentes</a>
+              <a href="#pruebas">Pruebas</a>
+            </nav>
+          </div>
+          <div class="doc-sidebar-note">
+            <p>¿Buscas el catálogo completo?</p>
+            <a class="btn btn-quiet btn-sm" href="#comandos">Tabla de comandos</a>
+          </div>
+        </aside>
+
+        <div class="doc-main">
+          <article class="doc-article">
+            <section id="convenciones">
+              <h2>Convenciones</h2>
+              <p>
+                Todos los comandos comparten las mismas opciones globales (en cualquier posición):
+                <code>--json</code>, <code>--home DIR</code>, <code>--no-color</code>,
+                <code>--no-daemon</code>, <code>--locale es|en</code> y <code>-h/--help</code>.
+              </p>
+              <ul>
+                <li>
+                  <strong><code>--json</code></strong> (o <code>TGC_JSON=1</code>) hace que
+                  <strong>stdout</strong> contenga solo el objeto JSON de resultado; los mensajes
+                  humanos y el progreso van a <strong>stderr</strong>.
+                </li>
+                <li>
+                  Sin <code>--json</code>, el resultado principal también va a stdout en español y
+                  los colores ANSI solo aparecen si stdout es una terminal.
+                </li>
+                <li>
+                  Cada comando devuelve <code>{"ok": true, …}</code> o
+                  <code>{"ok": false, "error": {"code": "…", "message": "…"}}</code>, y el exit code
+                  acompaña al JSON.
+                </li>
+                <li>
+                  Los datos viven en <code>~/.tgc</code> (precedencia: <code>--home</code> ›
+                  <code>TGC_HOME</code> › <code>~/.tgc</code>).
+                </li>
+              </ul>
+
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">bash · descubrir el CLI</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>tgc --help
+tgc capabilities --json
+tgc version --json</code></pre>
+              </div>
+            </section>
+
+            <section id="autenticacion">
+              <h2>Autenticación en dos pasos</h2>
+              <p>
+                <code>tgc set token</code> guarda el <strong>token del bot</strong> en
+                <code>key.token</code>; <code>tgc login</code> vincula <strong>tu cuenta</strong>
+                como owner en <code>secrets.json</code>. Son dos pasos humanos, una sola vez.
+              </p>
+
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">bash · paso 1 · el bot</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>tgc set token                       # pide el token de forma oculta (getpass)
+TGC_BOT_TOKEN="123456:ABC..." tgc set token   # en CI o agentes
+tgc set token --encrypt             # cifra el token con AES-256-GCM
+tgc set token --no-verify           # guarda sin validar con getMe (offline)</code></pre>
+              </div>
+
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">bash · paso 2 · tu cuenta</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>tgc login                    # código de un solo uso + deep link + QR
+tgc login --method qr        # QR del deep link
+tgc login --method code      # solo código (terminales sin UTF-8)
+tgc login lan --join         # recibir la sesión desde otro equipo
+tgc logout                   # borra la sesión, conserva el token
+tgc logout --all             # borra sesión y token</code></pre>
+              </div>
+
+              <div class="callout callout--warn">
+                <span class="callout-icon" aria-hidden="true">!</span>
+                <p>
+                  El código de vinculación caduca a los 10 minutos, admite 5 intentos y no se
+                  reutiliza. Un segundo <code>tgc login</code> sin <code>--force</code> falla con
+                  exit 9. Atajo compatible v1.0: <code>tgc link</code> =
+                  <code>set token</code> + <code>login</code>.
+                </p>
+              </div>
+            </section>
+
+            <section id="comandos">
+              <h2>Comandos esenciales</h2>
+              <p>
+                Resumen de la superficie que usarás a diario. Todos admiten <code>--json</code>;
+                consulta <code>tgc &lt;comando&gt; --help</code> para el detalle de flags.
+              </p>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Comando</th>
+                      <th>Para qué</th>
+                      <th>Ejemplo</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>set token</code></td>
+                      <td>Guardar el token del bot en <code>key.token</code></td>
+                      <td><code>tgc set token --encrypt</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>login</code></td>
+                      <td>Vincular tu cuenta como owner en <code>secrets.json</code></td>
+                      <td><code>tgc login --method qr</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>status</code></td>
+                      <td>Estado del daemon, sesión y rutas (no falla sin daemon)</td>
+                      <td><code>tgc status --json</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>doctor</code></td>
+                      <td>Diagnóstico completo: token, sesión, permisos, extras</td>
+                      <td><code>tgc doctor --json</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>probe token</code> / <code>probe session</code></td>
+                      <td>Prueba real del token (getMe) y de la sesión (envío al owner)</td>
+                      <td><code>tgc probe token --json</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>send</code></td>
+                      <td>Mensaje y/o archivos, fotos, vídeos o documentos</td>
+                      <td><code>tgc send "Informe" --file reporte.pdf</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>ask … --next</code></td>
+                      <td>Preguntar y esperar; encadenar varias preguntas</td>
+                      <td><code>tgc ask "¿A?" --option si --option no --next "¿B?"</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>notify</code></td>
+                      <td>Aviso con plantilla: <code>done</code>, <code>error</code>, <code>info</code>, <code>progress</code></td>
+                      <td><code>tgc notify done "Listo" --details filas=1240</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>menu</code></td>
+                      <td>Menú encadenado con botones que edita el mismo mensaje</td>
+                      <td><code>tgc menu --file panel.yaml</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>form</code></td>
+                      <td>Formulario tipado con validación y resumen editable</td>
+                      <td><code>tgc form --file briefing.yaml</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>inbox list</code> / <code>get</code></td>
+                      <td>Archivos que te ha enviado el owner al bot</td>
+                      <td><code>tgc inbox list --limit 20</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>tunnel</code></td>
+                      <td>Listar, adjuntar o cerrar el espejo de una sesión de agente</td>
+                      <td><code>tgc tunnel dsh 4ad477bc</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>screenshot</code></td>
+                      <td>Captura un monitor o una región en <code>$captures</code></td>
+                      <td><code>tgc screenshot --output panel.png</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>display list</code></td>
+                      <td>Monitores detectados e índices para <code>--display</code></td>
+                      <td><code>tgc display list --json</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>plug-install</code></td>
+                      <td>Instalar el plugin del túnel en DSH, opencode o pi</td>
+                      <td><code>tgc plug-install tunnel-dsh --register --json</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>capabilities</code></td>
+                      <td>Catálogo machine-readable de comandos, flags y exit codes</td>
+                      <td><code>tgc capabilities --json</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>version</code></td>
+                      <td>Versión de tgc, Python, plataforma y home</td>
+                      <td><code>tgc version --json</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section id="recetas">
+              <h2>Recetas</h2>
+
+              <h3>Preguntar y esperar</h3>
+              <p>
+                <code>tgc ask</code> envía la pregunta y <strong>espera</strong> la respuesta. El
+                texto libre está activo por defecto y cada pregunta permite cancelar.
+              </p>
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">bash · una pregunta</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>tgc ask "¿Despliego a producción?" \
+  --option "si,Sí, adelante" \
+  --option "no,Mejor no" \
+  --timeout 900 --json</code></pre>
+              </div>
+
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">bash · preguntas encadenadas</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>tgc ask "¿Despliego a producción?" --option si --option no \
+        --next "¿A qué entorno?" --option staging --option production \
+        --next "¿Alguna nota para el equipo?" --timeout 120 \
+        --total-timeout 600 --json</code></pre>
+              </div>
+
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">json · resultado (todas respondidas)</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>{
+  "ok": true,
+  "status": "answered",
+  "request_id": "a1b2c3d4",
+  "total": 3,
+  "responses": [
+    { "index": 0, "status": "answered", "value": "si" },
+    { "index": 1, "status": "answered", "value": "production" },
+    { "index": 2, "status": "answered", "text": "avisa a soporte" }
+  ],
+  "cancelled_at": null
+}</code></pre>
+              </div>
+
+              <p class="table-note">
+                Flags útiles: <code>--multi</code>, <code>--no-free-text</code>,
+                <code>--no-cancel</code>, <code>--header "contexto"</code> y
+                <code>--no-wait</code> (devuelve <code>request_id</code>; luego
+                <code>tgc wait &lt;id&gt;</code> recupera la respuesta).
+              </p>
+
+              <h3>Menú encadenado</h3>
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">yaml · panel.yaml</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>name: deploy
+start: main
+nodes:
+  main:
+    text: "*¿Qué hacemos?*"
+    options:
+      - {label: "🚀 Desplegar", value: deploy}
+      - {label: "📊 Estado", value: status}
+    next: {deploy: confirm, status: info}
+  confirm:
+    text: "¿Seguro, a *producción*?"
+    options: [{label: "✅ Sí", value: "yes"}, {label: "↩️ Volver", value: "no"}]
+    next: {"yes": done, "no": main}
+  info: {text: "Todo en verde.", terminal: true}
+  done: {text: "✅ Lanzado. Te aviso al acabar.", terminal: true}</code></pre>
+              </div>
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">bash</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>tgc menu --file panel.yaml --json
+# {"ok":true,"status":"completed","path":["main","confirm","done"],
+#  "answers":{"main":"deploy","confirm":"yes"}}</code></pre>
+              </div>
+
+              <h3>Formulario</h3>
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">json · briefing.json</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>{
+  "name": "briefing",
+  "title": "Briefing del proyecto",
+  "questions": [
+    { "id": "nombre", "text": "¿Nombre del proyecto?", "type": "text" },
+    { "id": "presupuesto", "text": "¿Presupuesto? (EUR)", "type": "number" },
+    { "id": "prioridad", "text": "Prioridad", "type": "choice",
+      "options": ["Alta", "Media", "Baja"] },
+    { "id": "urgente", "text": "¿Es urgente?", "type": "confirm" },
+    { "id": "stack", "text": "Stack", "type": "multi",
+      "options": ["Python", "Node", "Go"], "required": false }
+  ]
+}</code></pre>
+              </div>
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">bash</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>tgc form --file briefing.json --json
+# {"ok":true,"status":"completed","form":"briefing",
+#  "responses":{"nombre":"Atlas","presupuesto":"12000","prioridad":"Alta", ...}}</code></pre>
+              </div>
+
+              <h3>Notificar y adjuntar</h3>
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">bash</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>tgc notify done "Migración completada" --details filas=1240 --duration 312 --json
+tgc notify error "Falló el build" --title "Build roto" --details fase=tests --file build.log
+tgc send "Informe semanal" --file reporte.pdf --format markdown
+tgc send --photo captura.png --caption "Estado de la UI"
+tgc send --file '$captures/panel.png' "Estado del panel"</code></pre>
+              </div>
+              <p class="table-note">
+                <code>--details K=V</code> es repetible y <code>--duration</code> va en segundos (se
+                muestra como <code>5m 12s</code>). El texto largo se divide solo en trozos de 4096
+                caracteres.
+              </p>
+
+              <h3>Inbox</h3>
+              <p>
+                Todo lo que el owner envía al bot se descarga a <code>&lt;home&gt;/inbox/&lt;fecha&gt;/</code>
+                y se indexa. Usa <code>item.path</code> para leer los archivos.
+              </p>
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">bash</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>tgc inbox list --limit 20 --json
+tgc inbox get 20260101-3f2a1b --json</code></pre>
+              </div>
+
+              <h3>Capturas de pantalla</h3>
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">bash</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>tgc display list --json
+tgc screenshot --json
+tgc screenshot --display 1 --offset 100,200 --size 800,600 --output panel.png --json
+tgc send --file '$captures/panel.png' "Estado del panel"</code></pre>
+              </div>
+              <p class="table-note">
+                Las rutas de archivo admiten variables: <code>$captures</code>, <code>$inbox</code>,
+                <code>$home</code>, <code>$logs</code>, <code>$runtime</code>,
+                <code>$backups</code> y <code>$pairing</code>. Cita el valor para que tu shell no lo
+                expanda antes: <code>'$captures/panel.png'</code>.
+              </p>
+            </section>
+
+            <section id="agentes">
+              <h2>Modo --json para agentes</h2>
+              <p>
+                Es el contrato que un agente debe consumir: <strong>stdout es un único objeto
+                JSON</strong>, y decide por exit code más <code>ok</code>/<code>status</code>, nunca
+                por el texto.
+              </p>
+
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">json · éxito</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>{"ok": true, "kind": "done", "message_ids": [42], "sent_at": 1764000000.0}</code></pre>
+              </div>
+
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">json · error</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>{
+  "ok": false,
+  "error": {
+    "code": "not_linked",
+    "message": "No hay token del bot guardado. Ejecuta `tgc set token` primero…"
+  }
+}</code></pre>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Exit</th>
+                      <th>Nombre</th>
+                      <th>Significado</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>0</code></td><td>ok</td><td>Éxito (o pregunta respondida / menú completado)</td></tr>
+                    <tr><td><code>1</code></td><td>error</td><td>Error genérico</td></tr>
+                    <tr><td><code>2</code></td><td>usage</td><td>Argumentos inválidos</td></tr>
+                    <tr><td><code>3</code></td><td>timeout</td><td>Sin respuesta o cancelado por el usuario</td></tr>
+                    <tr><td><code>4</code></td><td>not_linked</td><td>Falta token o sesión (o túnel no encontrado)</td></tr>
+                    <tr><td><code>5</code></td><td>daemon</td><td>Daemon no disponible / error IPC</td></tr>
+                    <tr><td><code>6</code></td><td>denied</td><td>Denegado por seguridad</td></tr>
+                    <tr><td><code>7</code></td><td>telegram</td><td>Error de la Bot API / token inválido</td></tr>
+                    <tr><td><code>8</code></td><td>qr</td><td>QR no representable en la terminal</td></tr>
+                    <tr><td><code>9</code></td><td>conflict</td><td>Conflicto (por ejemplo, ya logueado)</td></tr>
+                    <tr><td><code>130</code></td><td>interrupted</td><td>Ctrl+C</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p>
+                Instala la skill para que el agente sepa cuándo avisar, cómo preguntar y cómo
+                interpretar el contrato:
+              </p>
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">bash</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>tgc skill --print
+tgc skill --install ~/.claude/skills/telegram-cli</code></pre>
+              </div>
+
+              <p>Un envoltorio típico para el agente:</p>
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">bash · wrapper</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>tgc_json() {
+  local out
+  out=$(tgc "$@" --json) || return $?
+  printf '%s\n' "$out"
+}
+
+tgc_json notify done "Tarea terminada" --details id=42 >/dev/null</code></pre>
+              </div>
+            </section>
+
+            <section id="pruebas">
+              <h2>Pruebas</h2>
+              <p>
+                La suite y las demos están diseñadas para correr <strong>sin red real</strong>: usan
+                una Bot API falsa en localhost, no tocan <code>api.telegram.org</code> y aíslan el
+                estado con <code>TGC_HOME</code>.
+              </p>
+
+              <h3>Suite completa</h3>
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">bash · tests sin red</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>python -m pytest -q</code></pre>
+              </div>
+              <p>
+                Son unos 450 tests contra <code>tests/fake_bot_api.py</code> (una Bot API falsa en
+                localhost): autenticación en dos pasos, vinculación one-time, permisos de owner,
+                envíos, archivos, preguntas encadenadas (botones, texto libre, cancelar, timeout),
+                menús, formularios, capturas, inbox, reinicios, modo túnel y
+                <code>plug-install</code>. Los plugins se validan además con un harness Node en
+                <code>tests/js/</code>.
+              </p>
+
+              <h3>Demo reproducible</h3>
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">bash · demo offline</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>python scripts/demo_offline.py    # set token → login → notify → ask → menú → form
+python scripts/tunnel_demo.py     # agente simulado + espejo + prompts</code></pre>
+              </div>
+              <p>
+                La demo general recorre el flujo completo con salida legible; la del túnel simula un
+                agente para ver el bridge y el espejo sin abrir Telegram.
+              </p>
+
+              <h3>API falsa y aislamiento</h3>
+              <p>
+                La suite levanta <code>tests/fake_bot_api.py</code> y apunta el CLI a ella; para
+                pruebas manuales puedes hacer lo mismo con <code>TGC_API_BASE</code>. Usa siempre un
+                <code>TGC_HOME</code> separado para no ensuciar tu <code>~/.tgc</code> real:
+              </p>
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">bash · entorno aislado</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>export TGC_HOME="$PWD/.tgc-demo"
+export TGC_API_BASE="http://127.0.0.1:8080"
+python -m pytest -q
+python scripts/demo_offline.py
+tgc status --json</code></pre>
+              </div>
+              <p class="table-note">
+                En Windows (PowerShell): <code>$env:TGC_HOME = "$PWD\.tgc-demo"</code> y
+                <code>$env:PYTHONIOENCODING = 'utf-8'</code> para la consola cp1252.
+              </p>
+
+              <h3>Comprobaciones seguras (no arrancan el daemon)</h3>
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">bash</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>tgc status --json
+tgc doctor --json
+tgc probe token --json
+tgc probe session --json --no-send
+tgc version --json
+tgc capabilities --json
+tgc logs --lines 100</code></pre>
+              </div>
+              <ul>
+                <li>
+                  <code>tgc doctor</code> siempre sale 0; la salud está en <code>healthy</code> y en
+                  <code>checks[]</code>.
+                </li>
+                <li>
+                  <code>tgc probe token</code> valida el token con <code>getMe</code>;
+                  <code>tgc probe session</code> comprueba la sesión y envía un mensaje al owner
+                  salvo que uses <code>--no-send</code>.
+                </li>
+                <li>
+                  Ambas pruebas usan la red real, así que sin conexión fallan con exit 7. Para
+                  probarlas sin red, apunta <code>TGC_API_BASE</code> a la API falsa.
+                </li>
+              </ul>
+
+              <h3>Qué se puede probar sin red real</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Se prueba sin red</th>
+                      <th>Necesita red real</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        Suite completa, demo offline, daemon e IPC, menús y formularios, túnel
+                        (<code>tunnel_demo.py</code>), <code>plug-install --dry-run</code> y
+                        <code>plug-list</code>
+                      </td>
+                      <td>
+                        <code>tgc set token</code> sin <code>--no-verify</code>,
+                        <code>tgc login</code>, <code>send</code>, <code>notify</code>,
+                        <code>probe token</code> y <code>probe session</code>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>Prueba real opcional</h3>
+              <p>
+                Si quieres validar con tu móvil de verdad, exporta el token en el entorno y ejecuta
+                el E2E opcional (no forma parte de la suite):
+              </p>
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">bash · requiere red real</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>TGC_BOT_TOKEN=123:ABC python scripts/e2e_live.py
+tgc notify done "Prueba real de tgc" --json</code></pre>
+              </div>
+
+              <div class="callout callout--warn">
+                <span class="callout-icon" aria-hidden="true">!</span>
+                <p>
+                  <strong>No dejes daemons colgando en tests:</strong> usa <code>--no-daemon</code> o
+                  <code>tgc stop</code> al terminar, y aísla siempre con <code>TGC_HOME</code> y
+                  <code>TGC_API_BASE</code>. El daemon real vive en <code>runtime/daemon.json</code>.
+                </p>
+              </div>
+            </section>
+
+            <div class="pager">
+              <a href="/docs/plugins.html">
+                <span class="pg-dir">← Anterior</span>
+                <span class="pg-name">Plugins del túnel</span>
+              </a>
+              <a class="pg-next" href="/docs/">
+                <span class="pg-dir">Siguiente →</span>
+                <span class="pg-name">Índice de documentación</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-main">
+          <div class="footer-brand">
+            <a class="brand" href="/" aria-label="tgc — inicio">
+              <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+                <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#brandGrad)" />
+                <path
+                  d="M17 22.5 28 32 17 41.5"
+                  fill="none"
+                  stroke="#F2FAFF"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M34 42h13"
+                  fill="none"
+                  stroke="#F2FAFF"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span class="brand-name">tgc</span>
+            </a>
+            <p>
+              Un CLI en Python que convierte a tu agente en un bot de Telegram privado. Sin
+              servidores, sin abrir puertos y solo con la stdlib.
+            </p>
+            <span class="footer-status">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              v1.3 · MIT · Windows / Linux / macOS
+            </span>
+          </div>
+
+          <div class="footer-col">
+            <h2>Producto</h2>
+            <ul>
+              <li><a href="/docs/instalacion.html">Instalación</a></li>
+              <li><a href="/docs/plugins.html">Plugins del túnel</a></li>
+              <li><a href="/docs/cli.html">Referencia del CLI</a></li>
+              <li><a href="/docs/cli.html#pruebas">Pruebas</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h2>Documentación</h2>
+            <ul>
+              <li><a href="/docs/">Índice de docs</a></li>
+              <li><a href="/docs/cli.html#autenticacion">Autenticación</a></li>
+              <li><a href="/docs/cli.html#agentes">Para agentes</a></li>
+              <li><a href="/docs/plugins.html#pidelo-a-tu-agente">Pídeselo a tu agente</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h2>Proyecto</h2>
+            <ul>
+              <li>
+                <a href="https://github.com/elfrask/telegram-cli" target="_blank" rel="noopener">
+                  GitHub
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/elfrask/telegram-cli/releases"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Releases
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/elfrask/telegram-cli/issues"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Issues
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/elfrask/telegram-cli/blob/master/LICENSE"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Licencia MIT
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>
+            © 2026 elfrask <span class="dot-sep">·</span> MIT
+            <span class="dot-sep">·</span> Hecho con Vite y CSS propio, sin analytics.
+          </span>
+          <span><a href="#">Volver arriba ↑</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Instalación — Documentación de tgc</title>
+    <meta
+      name="description"
+      content="Cómo instalar telegram-cli (tgc): entorno virtual con pip, extras opcionales, EXE de Windows, primeros pasos y un prompt para que tu agente lo instale y verifique."
+    />
+    <meta name="theme-color" content="#060a11" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="tgc" />
+    <meta property="og:title" content="Instalación — Documentación de tgc" />
+    <meta
+      property="og:description"
+      content="Instala tgc con venv + pip o con el EXE de Windows, y deja la autenticación lista en dos pasos."
+    />
+    <meta property="og:url" content="https://telegram-cli.github.io/docs/instalacion.html" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label="tgc — inicio">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2AABEE" />
+                <stop offset="1" stop-color="#1C7FC4" />
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#brandGrad)" />
+            <path
+              d="M17 22.5 28 32 17 41.5"
+              fill="none"
+              stroke="#F2FAFF"
+              stroke-width="5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path d="M34 42h13" fill="none" stroke="#F2FAFF" stroke-width="5" stroke-linecap="round" />
+          </svg>
+          <span class="brand-name">tgc</span>
+          <span class="brand-badge">v1.3</span>
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Abrir menú"
+        >
+          <svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+          <a href="/">Inicio</a>
+          <a href="/docs/" aria-current="page">Docs</a>
+          <a href="/docs/cli.html">CLI</a>
+          <a
+            class="nav-github"
+            href="https://github.com/elfrask/telegram-cli"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+              />
+            </svg>
+            GitHub
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <div class="doc-hero">
+        <div class="container">
+          <nav class="breadcrumbs" aria-label="Miga de pan">
+            <a href="/">Inicio</a>
+            <span class="sep">/</span>
+            <a href="/docs/">Docs</a>
+            <span class="sep">/</span>
+            <span>Instalación</span>
+          </nav>
+          <h1>Instalación</h1>
+          <p class="lead">
+            Dos formas de tener <code>tgc</code> en tu máquina: un entorno virtual con
+            <code>pip</code> o el ejecutable de Windows. Elige una, verifica con
+            <code>tgc version</code> y completa la autenticación en dos pasos.
+          </p>
+          <div class="chip-row">
+            <span class="chip chip--accent">Python ≥ 3.10</span>
+            <span class="chip">venv + pip</span>
+            <span class="chip">EXE Windows</span>
+            <span class="chip">0 deps obligatorias</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container doc-layout">
+        <aside class="doc-sidebar" aria-label="Navegación de documentación">
+          <div class="doc-nav-group">
+            <p class="doc-nav-title">Guía</p>
+            <a href="/docs/">Índice</a>
+            <a href="/docs/instalacion.html" aria-current="page">Instalación</a>
+            <a href="/docs/plugins.html">Plugins del túnel</a>
+            <a href="/docs/cli.html">CLI</a>
+          </div>
+          <div class="doc-nav-group page-toc-group">
+            <p class="doc-nav-title">En esta página</p>
+            <nav class="page-toc" aria-label="Secciones de esta página">
+              <a href="#requisitos">Antes de empezar</a>
+              <a href="#opcion-a">Opción A · venv + pip</a>
+              <a href="#opcion-b">Opción B · EXE de Windows</a>
+              <a href="#extras">Extras opcionales</a>
+              <a href="#primeros-pasos">Primeros pasos</a>
+              <a href="#pidelo-a-tu-agente">Pídeselo a tu agente</a>
+            </nav>
+          </div>
+          <div class="doc-sidebar-note">
+            <p>¿Ya lo tienes instalado?</p>
+            <a class="btn btn-quiet btn-sm" href="#primeros-pasos">Ir a primeros pasos</a>
+          </div>
+        </aside>
+
+        <div class="doc-main">
+          <article class="doc-article">
+            <section id="requisitos">
+              <h2>Antes de empezar</h2>
+              <ul>
+                <li>
+                  <strong>Python 3.10 o superior.</strong> Comprueba con
+                  <code>python --version</code>. En Windows, si no lo tienes, instálalo desde
+                  <a href="https://www.python.org/downloads/windows/" target="_blank" rel="noopener">
+                    python.org</a
+                  >
+                  (marca «Add python.exe to PATH»).
+                </li>
+                <li>
+                  <strong>Un bot de @BotFather.</strong> Abre
+                  <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a> en
+                  Telegram, envía <code>/newbot</code>, elige nombre y usuario y guarda el token
+                  (<code>123456:ABC-DEF…</code>).
+                </li>
+                <li>
+                  <strong>Sin dependencias obligatorias.</strong> El runtime es stdlib. Los extras
+                  (<code>cryptography</code>, <code>Pillow</code>, <code>PyYAML</code>,
+                  <code>rich</code>) son opcionales y degradan con un aviso claro.
+                </li>
+              </ul>
+
+              <div class="callout callout--warn">
+                <span class="callout-icon" aria-hidden="true">!</span>
+                <p>
+                  <strong>El token es un secreto.</strong> No lo pegues en el chat de un agente, en un
+                  issue ni en un commit. Si se filtra, revócalo en @BotFather y repite
+                  <code>tgc set token</code>.
+                </p>
+              </div>
+            </section>
+
+            <section id="opcion-a">
+              <h2>Opción A · entorno virtual con pip</h2>
+              <p>La vía recomendada en cualquier sistema. Instala desde el repositorio:</p>
+
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">bash · clonar e instalar</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>git clone https://github.com/elfrask/telegram-cli.git
+cd telegram-cli
+python -m venv .venv
+pip install -e ".[full]"
+tgc version</code></pre>
+              </div>
+
+              <p>
+                Activa el entorno virtual antes de instalar. El comando cambia según tu sistema:
+              </p>
+
+              <div class="tabs" data-tabs>
+                <div class="tablist" role="tablist" aria-label="Activar el entorno virtual">
+                  <button
+                    class="tab"
+                    id="tab-venv-unix"
+                    type="button"
+                    role="tab"
+                    aria-selected="true"
+                    aria-controls="pane-venv-unix"
+                  >
+                    Linux / macOS
+                  </button>
+                  <button
+                    class="tab"
+                    id="tab-venv-win"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="pane-venv-win"
+                    tabindex="-1"
+                  >
+                    Windows (PowerShell)
+                  </button>
+                </div>
+
+                <div
+                  class="tabpanel"
+                  id="pane-venv-unix"
+                  role="tabpanel"
+                  aria-labelledby="tab-venv-unix"
+                >
+                  <div class="code">
+                    <div class="code-head">
+                      <span class="code-lang">bash</span>
+                      <button class="copy" type="button" data-copy>Copiar</button>
+                    </div>
+                    <pre><code>python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[full]"</code></pre>
+                  </div>
+                </div>
+
+                <div
+                  class="tabpanel"
+                  id="pane-venv-win"
+                  role="tabpanel"
+                  aria-labelledby="tab-venv-win"
+                  hidden
+                >
+                  <div class="code">
+                    <div class="code-head">
+                      <span class="code-lang">powershell</span>
+                      <button class="copy" type="button" data-copy>Copiar</button>
+                    </div>
+                    <pre><code>python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -e ".[full]"</code></pre>
+                  </div>
+                </div>
+              </div>
+
+              <p>
+                Si solo quieres lo mínimo (sin extras):
+                <code>pip install -e .</code>. El paquete también funciona sin instalar, desde el
+                propio repo:
+              </p>
+
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">bash · sin instalar</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>python -m telegram_cli --help
+python -m telegram_cli version</code></pre>
+              </div>
+
+              <div class="callout callout--info">
+                <span class="callout-icon" aria-hidden="true">i</span>
+                <p>
+                  El ejecutable instalado es <code>tgc</code>. Si usas otro gestor de entornos
+                  (uv, conda, pyenv), el comando <code>tgc</code> queda igual: solo cambia cómo
+                  activas el entorno.
+                </p>
+              </div>
+            </section>
+
+            <section id="opcion-b">
+              <h2>Opción B · EXE para Windows</h2>
+              <p>
+                Si no quieres instalar Python, descarga el ejecutable autocontenido de
+                <a
+                  href="https://github.com/elfrask/telegram-cli/releases"
+                  target="_blank"
+                  rel="noopener"
+                  >GitHub Releases</a
+                >. El asset de la release se llama
+                <code>tgc-v&lt;versión&gt;-windows-x64.exe</code> (por ejemplo,
+                <code>tgc-v1.3.0-windows-x64.exe</code>), con su <code>.sha256</code> al lado.
+              </p>
+
+              <ol class="steps">
+                <li>
+                  <p>
+                    Descarga el <code>tgc-v&lt;versión&gt;-windows-x64.exe</code> (por ejemplo,
+                    <code>tgc-v1.3.0-windows-x64.exe</code>) desde la última release.
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    Guárdalo en una carpeta fija, por ejemplo
+                    <code>%LOCALAPPDATA%\tgc</code>, y añade esa carpeta al <code>PATH</code>.
+                  </p>
+                  <div class="code">
+                    <div class="code-head">
+                      <span class="code-lang">powershell</span>
+                      <button class="copy" type="button" data-copy>Copiar</button>
+                    </div>
+                    <pre><code>New-Item -ItemType Directory -Force "$env:LOCALAPPDATA\tgc"
+# mueve el .exe descargado a esa carpeta y renómbralo a tgc.exe
+$env:Path += ";$env:LOCALAPPDATA\tgc"
+tgc version</code></pre>
+                  </div>
+                </li>
+                <li>
+                  <p>
+                    Abre una terminal nueva y ejecuta los mismos comandos que con la instalación por
+                    pip: <code>tgc set token</code>, <code>tgc login</code>.
+                  </p>
+                </li>
+              </ol>
+
+              <div class="callout callout--warn">
+                <span class="callout-icon" aria-hidden="true">!</span>
+                <p>
+                  Windows puede mostrar un aviso de SmartScreen con binarios sin firmar:
+                  <strong>Más información → Ejecutar de todas formas</strong>. Descarga siempre desde
+                  el repositorio oficial y verifica el <code>.sha256</code> que acompaña al asset. Si
+                  tu versión o arquitectura aún no tiene binario, usa la opción A.
+                </p>
+              </div>
+
+              <p style="margin-top: 18px">
+                <a
+                  class="btn btn-primary btn-sm"
+                  href="https://github.com/elfrask/telegram-cli/releases/latest"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+                  </svg>
+                  Descargar la última release
+                </a>
+              </p>
+            </section>
+
+            <section id="extras">
+              <h2>Extras opcionales</h2>
+              <p>
+                El CLI funciona sin ellos, pero mejoran el cifrado, el QR y la salida. Se instalan
+                como extras del paquete:
+              </p>
+
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">bash · todos los extras</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>pip install -e ".[full]"
+# o solo algunos:
+pip install -e ".[crypto,png,yaml,pretty]"</code></pre>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Extra</th>
+                      <th>Paquete</th>
+                      <th>Para qué</th>
+                      <th>Sin él</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>crypto</code></td>
+                      <td><code>cryptography ≥ 41</code></td>
+                      <td>Cifrar el token en reposo y el canal LAN</td>
+                      <td>Token en claro 0600 (con aviso) y LAN deshabilitada</td>
+                    </tr>
+                    <tr>
+                      <td><code>png</code></td>
+                      <td><code>Pillow ≥ 10</code></td>
+                      <td>QR en PNG para el login</td>
+                      <td>QR ASCII en terminal (siempre funciona)</td>
+                    </tr>
+                    <tr>
+                      <td><code>yaml</code></td>
+                      <td><code>PyYAML ≥ 6</code></td>
+                      <td>Specs <code>.yaml</code> de menús y formularios</td>
+                      <td>Usar specs <code>.json</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>pretty</code></td>
+                      <td><code>rich ≥ 13</code></td>
+                      <td>Color y tablas más legibles</td>
+                      <td>Salida ANSI simple</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="table-note">
+                Los extras se importan en <code>try/except</code>: si falta uno, el comando sigue y
+                avisa de la degradación.
+              </p>
+            </section>
+
+            <section id="primeros-pasos">
+              <h2>Primeros pasos</h2>
+              <p>
+                Con el CLI instalado, completa la autenticación una sola vez. Son dos pasos y los dos
+                los haces tú: el token y el login nunca se delegan a un agente.
+              </p>
+
+              <ol class="steps">
+                <li>
+                  <p>
+                    <strong>Guarda el token del bot.</strong> Se pide de forma oculta; también puedes
+                    pasarlo por entorno (<code>TGC_BOT_TOKEN</code>) o por argumento (queda en el
+                    historial del shell). Con <code>--encrypt</code> se guarda cifrado AES-256-GCM.
+                  </p>
+                  <div class="code">
+                    <div class="code-head">
+                      <span class="code-lang">bash</span>
+                      <button class="copy" type="button" data-copy>Copiar</button>
+                    </div>
+                    <pre><code>tgc set token --encrypt
+# o bien: TGC_BOT_TOKEN="123456:ABC..." tgc set token</code></pre>
+                  </div>
+                </li>
+
+                <li>
+                  <p>
+                    <strong>Vincula tu cuenta.</strong> El CLI muestra un deep link, un código de
+                    un solo uso y un QR ASCII. Abre el enlace en el móvil o envía
+                    <code>/start &lt;código&gt;</code> al bot.
+                  </p>
+                  <div class="code">
+                    <div class="code-head">
+                      <span class="code-lang">bash</span>
+                      <button class="copy" type="button" data-copy>Copiar</button>
+                    </div>
+                    <pre><code>tgc login
+# variantes: --method qr · --method code · --no-qr</code></pre>
+                  </div>
+                </li>
+
+                <li>
+                  <p>
+                    <strong>Comprueba el estado.</strong> <code>status</code> no arranca el daemon y
+                    nunca falla por no tenerlo; <code>doctor</code> revisa token, sesión, permisos y
+                    dependencias.
+                  </p>
+                  <div class="code">
+                    <div class="code-head">
+                      <span class="code-lang">bash</span>
+                      <button class="copy" type="button" data-copy>Copiar</button>
+                    </div>
+                    <pre><code>tgc status --json
+tgc doctor --json</code></pre>
+                  </div>
+                </li>
+
+                <li>
+                  <p>
+                    <strong>Envía tu primer aviso.</strong> Es la prueba de extremo a extremo más
+                    rápida: debería llegarte un mensaje al chat del bot.
+                  </p>
+                  <div class="code">
+                    <div class="code-head">
+                      <span class="code-lang">bash</span>
+                      <button class="copy" type="button" data-copy>Copiar</button>
+                    </div>
+                    <pre><code>tgc notify done "tgc instalado y verificado" --json</code></pre>
+                  </div>
+                </li>
+              </ol>
+
+              <div class="callout callout--ok">
+                <span class="callout-icon" aria-hidden="true">✓</span>
+                <p>
+                  ¿Quieres comprobar las credenciales de verdad? <code>tgc probe token</code> valida
+                  el bot con <code>getMe</code> y <code>tgc probe session</code> comprueba la sesión
+                  y envía un mensaje de prueba al owner (<code>--no-send</code> lo omite).
+                </p>
+              </div>
+            </section>
+
+            <section id="pidelo-a-tu-agente">
+              <h2>Pídeselo a tu agente</h2>
+              <p>
+                Pega este prompt en Claude Code, Codex, DeepSeek Harness, opencode o cualquier agente
+                con acceso a una shell. Está escrito para que el agente haga la parte mecánica
+                (instalar y verificar) y te deje a ti solo la autenticación.
+              </p>
+
+              <div class="prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="3" />
+                      <path d="M8 9h8M8 13h5" />
+                    </svg>
+                    prompt copiable · instalar y verificar
+                  </span>
+                  <button class="copy" type="button" data-copy>Copiar prompt</button>
+                </div>
+                <pre>Instala y deja listo `tgc` (telegram-cli) en este equipo para poder enviar avisos y preguntas a mi Telegram. No toques mis credenciales.
+
+Pasos:
+1. Comprueba el entorno: `python --version` (necesito 3.10 o superior) y si ya existe el comando `tgc` (`tgc version`). Si ya está instalado y funciona, no reinstales.
+2. Si falta, instálalo en un entorno virtual del proyecto, no global: crea `.venv`, actívalo e instala `pip install -e ".[full]"` desde el repositorio clonado. Si no hay copia local, clona `https://github.com/elfrask/telegram-cli.git`. Dime qué comandos ejecutaste y el resultado.
+3. Verifica con `tgc version --json` y `tgc capabilities --json`. Resúmeme versión, ruta del home y los comandos disponibles.
+4. NO me pidas el token del bot por el chat ni lo escribas en archivos, logs o mensajes. La autenticación es mía: guíame para ejecutar `tgc set token` (preferiblemente con `--encrypt`) y después `tgc login`; explícame qué debo hacer en el móvil con el deep link o el código.
+5. Cuando te diga que ya hice login, comprueba con `tgc status --json` y `tgc probe token --json` (y `tgc probe session --json --no-send` si hace falta) y muéstrame un resumen claro.
+6. Si algo falla, ejecuta `tgc doctor --json` antes de proponer cambios y no añadas dependencias obligatorias: el CLI funciona solo con la stdlib.
+
+No instales plugins ni abras túneles salvo que te lo pida: mi objetivo ahora es solo dejar `tgc` instalado, autenticado y verificado.</pre>
+              </div>
+
+              <p>
+                Cuando termine, continúa con la
+                <a href="/docs/cli.html">referencia del CLI</a> para mensajes, preguntas y
+                notificaciones, o con los <a href="/docs/plugins.html">plugins del túnel</a> si
+                quieres espejar la sesión del agente en Telegram.
+              </p>
+
+              <div class="callout callout--info">
+                <span class="callout-icon" aria-hidden="true">i</span>
+                <p>
+                  El agente no puede completar <code>tgc set token</code> ni
+                  <code>tgc login</code> por ti: necesitan TTY y tu decisión. Si un comando falla
+                  con exit 4, significa que falta uno de esos dos pasos.
+                </p>
+              </div>
+            </section>
+
+            <div class="pager">
+              <a href="/docs/">
+                <span class="pg-dir">← Anterior</span>
+                <span class="pg-name">Índice de documentación</span>
+              </a>
+              <a class="pg-next" href="/docs/plugins.html">
+                <span class="pg-dir">Siguiente →</span>
+                <span class="pg-name">Plugins del túnel</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-main">
+          <div class="footer-brand">
+            <a class="brand" href="/" aria-label="tgc — inicio">
+              <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+                <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#brandGrad)" />
+                <path
+                  d="M17 22.5 28 32 17 41.5"
+                  fill="none"
+                  stroke="#F2FAFF"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M34 42h13"
+                  fill="none"
+                  stroke="#F2FAFF"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span class="brand-name">tgc</span>
+            </a>
+            <p>
+              Un CLI en Python que convierte a tu agente en un bot de Telegram privado. Sin
+              servidores, sin abrir puertos y solo con la stdlib.
+            </p>
+            <span class="footer-status">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              v1.3 · MIT · Windows / Linux / macOS
+            </span>
+          </div>
+
+          <div class="footer-col">
+            <h2>Producto</h2>
+            <ul>
+              <li><a href="/docs/instalacion.html">Instalación</a></li>
+              <li><a href="/docs/plugins.html">Plugins del túnel</a></li>
+              <li><a href="/docs/cli.html">Referencia del CLI</a></li>
+              <li><a href="/docs/cli.html#pruebas">Pruebas</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h2>Documentación</h2>
+            <ul>
+              <li><a href="/docs/">Índice de docs</a></li>
+              <li><a href="/docs/cli.html#autenticacion">Autenticación</a></li>
+              <li><a href="/docs/cli.html#agentes">Para agentes</a></li>
+              <li><a href="/docs/plugins.html#pidelo-a-tu-agente">Pídeselo a tu agente</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h2>Proyecto</h2>
+            <ul>
+              <li>
+                <a href="https://github.com/elfrask/telegram-cli" target="_blank" rel="noopener">
+                  GitHub
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/elfrask/telegram-cli/releases"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Releases
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/elfrask/telegram-cli/issues"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Issues
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/elfrask/telegram-cli/blob/master/LICENSE"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Licencia MIT
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>
+            © 2026 elfrask <span class="dot-sep">·</span> MIT
+            <span class="dot-sep">·</span> Hecho con Vite y CSS propio, sin analytics.
+          </span>
+          <span><a href="#">Volver arriba ↑</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

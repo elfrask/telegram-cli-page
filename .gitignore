@@ -1,5 +1,6 @@
-﻿node_modules/
+node_modules/
 dist/
 .vite/
+.pnpm-store/
 *.local
 .DS_Store

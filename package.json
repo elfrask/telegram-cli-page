@@ -1,0 +1,16 @@
+{
+  "name": "telegram-cli-site",
+  "private": true,
+  "version": "1.3.0",
+  "type": "module",
+  "description": "Sitio oficial de telegram-cli (tgc): landing y documentación en español.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
+  },
+  "packageManager": "pnpm@11.17.0"
+}

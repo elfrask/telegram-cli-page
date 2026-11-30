@@ -1,0 +1,8 @@
+# Ajustes de pnpm para el sitio.
+# Layout plano (como npm): evita el fallo de resolución de módulos ESM con los
+# junctions de pnpm en Windows. No afecta al lockfile ni al build en CI.
+nodeLinker: hoisted
+
+# El CI instala explícitamente antes de compilar; no hace falta que cada script
+# dispare una verificación/instalación implícita.
+verifyDepsBeforeRun: false

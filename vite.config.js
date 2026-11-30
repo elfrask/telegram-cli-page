@@ -1,0 +1,33 @@
+import { defineConfig } from 'vite'
+import { fileURLToPath } from 'node:url'
+
+const page = (name) => fileURLToPath(new URL(name, import.meta.url))
+
+// Sitio multi-página (MPA) vanilla. Se publica en el dominio raíz
+// telegram-cli.github.io, por eso `base: '/'`.
+export default defineConfig({
+  base: '/',
+  appType: 'mpa',
+  build: {
+    target: 'es2020',
+    outDir: 'dist',
+    emptyOutDir: true,
+    rollupOptions: {
+      input: {
+        landing: page('./index.html'),
+        docs: page('./docs/index.html'),
+        instalacion: page('./docs/instalacion.html'),
+        plugins: page('./docs/plugins.html'),
+        cli: page('./docs/cli.html'),
+      },
+    },
+  },
+  server: {
+    port: 5173,
+    strictPort: true,
+  },
+  preview: {
+    port: 4173,
+    strictPort: true,
+  },
+})

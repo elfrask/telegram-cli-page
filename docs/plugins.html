@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Plugins del túnel — Documentación de tgc</title>
+    <meta
+      name="description"
+      content="Plugins del túnel de telegram-cli: espeja una sesión de DeepSeek Harness, opencode o pi en Telegram con /tgc-tunnel. Instalación, verificación y uso."
+    />
+    <meta name="theme-color" content="#060a11" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="tgc" />
+    <meta property="og:title" content="Plugins del túnel — Documentación de tgc" />
+    <meta
+      property="og:description"
+      content="Instala el plugin tunnel-dsh|tunnel-opencode|tunnel-pi y pilota tu sesión de agente desde el móvil."
+    />
+    <meta property="og:url" content="https://telegram-cli.github.io/docs/plugins.html" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label="tgc — inicio">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2AABEE" />
+                <stop offset="1" stop-color="#1C7FC4" />
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#brandGrad)" />
+            <path
+              d="M17 22.5 28 32 17 41.5"
+              fill="none"
+              stroke="#F2FAFF"
+              stroke-width="5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path d="M34 42h13" fill="none" stroke="#F2FAFF" stroke-width="5" stroke-linecap="round" />
+          </svg>
+          <span class="brand-name">tgc</span>
+          <span class="brand-badge">v1.3</span>
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Abrir menú"
+        >
+          <svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+          <a href="/">Inicio</a>
+          <a href="/docs/" aria-current="page">Docs</a>
+          <a href="/docs/cli.html">CLI</a>
+          <a
+            class="nav-github"
+            href="https://github.com/elfrask/telegram-cli"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+              />
+            </svg>
+            GitHub
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <div class="doc-hero">
+        <div class="container">
+          <nav class="breadcrumbs" aria-label="Miga de pan">
+            <a href="/">Inicio</a>
+            <span class="sep">/</span>
+            <a href="/docs/">Docs</a>
+            <span class="sep">/</span>
+            <span>Plugins del túnel</span>
+          </nav>
+          <h1>Plugins del túnel</h1>
+          <p class="lead">
+            Espeja una sesión de <strong>DeepSeek Harness</strong>, <strong>opencode</strong> o
+            <strong>pi</strong> en tu chat de Telegram: lee en el móvil lo que hace el agente y
+            escríbele instrucciones normales.
+          </p>
+          <div class="chip-row">
+            <span class="chip chip--accent">v1.3</span>
+            <span class="chip">tunnel-dsh</span>
+            <span class="chip">tunnel-opencode</span>
+            <span class="chip">tunnel-pi</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container doc-layout">
+        <aside class="doc-sidebar" aria-label="Navegación de documentación">
+          <div class="doc-nav-group">
+            <p class="doc-nav-title">Guía</p>
+            <a href="/docs/">Índice</a>
+            <a href="/docs/instalacion.html">Instalación</a>
+            <a href="/docs/plugins.html" aria-current="page">Plugins del túnel</a>
+            <a href="/docs/cli.html">CLI</a>
+          </div>
+          <div class="doc-nav-group page-toc-group">
+            <p class="doc-nav-title">En esta página</p>
+            <nav class="page-toc" aria-label="Secciones de esta página">
+              <a href="#que-son">Qué son</a>
+              <a href="#como-funciona">Cómo funciona</a>
+              <a href="#instalar">Instalar</a>
+              <a href="#dsh">Nota para DSH</a>
+              <a href="#verificar">Verificar</a>
+              <a href="#uso">Abrir y usar</a>
+              <a href="#pidelo-a-tu-agente">Pídeselo a tu agente</a>
+              <a href="#problemas">Problemas</a>
+            </nav>
+          </div>
+          <div class="doc-sidebar-note">
+            <p>¿Aún no tienes sesión?</p>
+            <a class="btn btn-quiet btn-sm" href="/docs/instalacion.html">Instalar y autenticar</a>
+          </div>
+        </aside>
+
+        <div class="doc-main">
+          <article class="doc-article">
+            <section id="que-son">
+              <h2>Qué son y para qué</h2>
+              <p>
+                Un <strong>túnel</strong> es un espejo bidireccional en vivo entre una sesión de
+                agente de código y tu chat de Telegram: ves el streaming del asistente, el resumen de
+                herramientas y el estado, y lo que escribas en el móvil llega al agente como un
+                mensaje de usuario más.
+              </p>
+              <ul>
+                <li>
+                  <strong>Modo watch/remoto</strong> para tareas largas: seguir el progreso sin volver
+                  a la terminal.
+                </li>
+                <li>
+                  <strong>Control desde Telegram:</strong> <code>/tgc-status</code>,
+                  <code>/tgc-cancel</code> y <code>/tgc-detach</code>, además de escribir prompts.
+                </li>
+                <li>
+                  <strong>Solo el owner</strong> ve y controla la sesión; el puente es efímero y
+                  local (stdio + sockets loopback).
+                </li>
+              </ul>
+              <p>
+                Para avisos puntuales sigue siendo mejor <code>tgc notify</code>/<code>tgc send</code>
+                y para decisiones <code>tgc ask</code>. El túnel es para <em>seguir</em> el trabajo.
+              </p>
+
+              <div class="callout callout--info">
+                <span class="callout-icon" aria-hidden="true">i</span>
+                <p>
+                  Requisitos: bot vinculado y daemon disponible (<code>tgc status --json</code>) más
+                  el <strong>plugin instalado en el agente</strong> y el agente recargado. El túnel se
+                  abre desde dentro del agente con <code>/tgc-tunnel</code>.
+                </p>
+              </div>
+            </section>
+
+            <section id="como-funciona">
+              <h2>Cómo funciona</h2>
+              <div class="flow" role="img" aria-label="Plugin en el agente, bridge, daemon y Telegram">
+                <div class="flow-node flow-node--accent">
+                  <span class="n-name">Agente + plugin</span>
+                  <span class="n-sub">/tgc-tunnel</span>
+                </div>
+                <span class="flow-arrow" aria-hidden="true">→</span>
+                <div class="flow-node">
+                  <span class="n-name">Bridge</span>
+                  <span class="n-sub">NDJSON · stdio</span>
+                </div>
+                <span class="flow-arrow" aria-hidden="true">→</span>
+                <div class="flow-node">
+                  <span class="n-name">Daemon</span>
+                  <span class="n-sub">IPC loopback</span>
+                </div>
+                <span class="flow-arrow" aria-hidden="true">→</span>
+                <div class="flow-node">
+                  <span class="n-name">Telegram</span>
+                  <span class="n-sub">chat del owner</span>
+                </div>
+              </div>
+              <p class="flow-caption">
+                El plugin es un envoltorio fino: si el bridge o el daemon fallan, el agente sigue
+                funcionando.
+              </p>
+              <p>
+                El plugin lanza <code>tgc tunnel bridge --agent &lt;agente&gt; --session &lt;sesión&gt;</code>
+                y habla NDJSON por stdin/stdout. El bridge se conecta al daemon por los sockets IPC en
+                loopback; el daemon es el único que habla con Telegram.
+              </p>
+            </section>
+
+            <section id="instalar">
+              <h2>Instalar el plugin de tu agente</h2>
+              <p>
+                Una vez por agente. El instalador copia el plugin a su destino e intenta registrarlo
+                donde aplica; con <code>--json</code> devuelve un resultado estable.
+              </p>
+
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">bash · elegir agente</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>tgc plug-install tunnel-dsh --register --json      # DeepSeek Harness
+tgc plug-install tunnel-opencode --json            # opencode (global)
+tgc plug-install tunnel-pi --json                  # pi (global)</code></pre>
+              </div>
+
+              <p>Opciones útiles:</p>
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">bash</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>tgc plug-install tunnel-opencode --project . --json   # solo este proyecto
+tgc plug-install tunnel-pi --project . --json
+tgc plug-install tunnel-dsh --dry-run --json          # ver qué haría, sin escribir
+tgc plug-install tunnel-dsh --force --json            # sobrescribe con backup .bak
+tgc plug-install tunnel-pi --dir C:\ruta\elegida --json</code></pre>
+              </div>
+
+              <p class="table-note">
+                Aliases admitidos: <code>dsh</code>, <code>opencode</code> y <code>pi</code>. Un
+                agente desconocido (o combinar <code>--dir</code> con <code>--project</code>) sale con
+                exit 2.
+              </p>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Agente</th>
+                      <th>Destino global</th>
+                      <th>Proyecto (<code>--project</code>)</th>
+                      <th>Recarga</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>DSH</strong></td>
+                      <td><code>~/.tgc/plugins/tunnel-dsh/</code></td>
+                      <td>— (usar <code>--dir</code>)</td>
+                      <td>Reiniciar/reload de DSH; en la app, seleccionar el bundle</td>
+                    </tr>
+                    <tr>
+                      <td><strong>opencode</strong></td>
+                      <td><code>~/.config/opencode/plugins/tgc-tunnel.ts</code></td>
+                      <td><code>&lt;proyecto&gt;/.opencode/plugins/tgc-tunnel.ts</code></td>
+                      <td>Recarga automática (si no, <code>opencode service restart</code>)</td>
+                    </tr>
+                    <tr>
+                      <td><strong>pi</strong></td>
+                      <td><code>~/.pi/agent/extensions/tgc-tunnel/index.ts</code></td>
+                      <td><code>&lt;proyecto&gt;/.pi/extensions/tgc-tunnel/index.ts</code></td>
+                      <td><code>/reload</code> dentro de pi</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p>
+                El plugin no depende del <code>PATH</code>: el instalador sustituye el placeholder
+                <code>__TGC_BIN__</code> por el ejecutable real (o por
+                <code>python -m telegram_cli</code> si no lo encuentra).
+              </p>
+            </section>
+
+            <section id="dsh">
+              <h2>Nota específica para DeepSeek Harness</h2>
+              <p>
+                DSH solo carga un plugin cuando el paquete está <strong>instalado y seleccionado como
+                bundle</strong> en el perfil. Por eso <code>--register</code> hace el
+                <code>dsh plugin add</code> y además verifica que el bundle esté seleccionado.
+              </p>
+              <ul>
+                <li>
+                  <strong>App de escritorio:</strong> tras
+                  <code>tgc plug-install tunnel-dsh</code>, instala el paquete como bundle desde
+                  <strong>Ajustes → Plugins</strong> apuntando a
+                  <code>~/.tgc/plugins/tunnel-dsh</code> (o con la herramienta
+                  <code>plugin_manager</code>, <code>install_bundle</code>). Queda activo en caliente.
+                </li>
+                <li>
+                  <strong>Perfil de CLI:</strong> añade <code>tgc-tunnel-dsh</code> a
+                  <code>dsh.profile.bundles</code> y reinicia/reload del perfil.
+                </li>
+                <li>
+                  <strong>Si el registro falla</strong>, <code>plug-install</code> sale con exit 7 y
+                  devuelve <code>instructions</code>: los archivos ya están copiados, solo falta
+                  seleccionar el bundle.
+                </li>
+              </ul>
+              <div class="callout callout--warn">
+                <span class="callout-icon" aria-hidden="true">!</span>
+                <p>
+                  <code>dsh plugin add</code> por sí solo <strong>no basta</strong>: añade la
+                  dependencia pero no selecciona el bundle. Si <code>/tgc-tunnel</code> no aparece,
+                  revisa <code>dsh.profile.bundles</code> o instálalo desde Ajustes → Plugins.
+                </p>
+              </div>
+            </section>
+
+            <section id="verificar">
+              <h2>Verificar la instalación</h2>
+              <p><code>tgc plug-list</code> lee el registro de instalaciones y comprueba que los archivos sigan en disco:</p>
+
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">bash</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>tgc plug-list --json</code></pre>
+              </div>
+
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">json · respuesta</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>{
+  "ok": true,
+  "count": 1,
+  "items": [
+    {
+      "agent": "tunnel-opencode",
+      "path": "C:\\Users\\tu_usuario\\.config\\opencode\\plugins\\tgc-tunnel.ts",
+      "files": ["tgc-tunnel.ts"],
+      "origin": "global",
+      "registered": false,
+      "restart_required": false,
+      "version": "1.3.0"
+    }
+  ]
+}</code></pre>
+              </div>
+
+              <p class="table-note">
+                <code>origin</code> distingue instalación global y de proyecto;
+                <code>registered</code> solo aplica a DSH; <code>restart_required</code> te recuerda
+                si hay que recargar el agente.
+              </p>
+            </section>
+
+            <section id="uso">
+              <h2>Abrir y usar el túnel</h2>
+              <p>Dentro de la sesión del agente, escribe:</p>
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">agente · comando</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>/tgc-tunnel        # abre el túnel (si ya había uno, lo cierra)
+/tgc-tunnel off    # ciérralo explícitamente</code></pre>
+              </div>
+
+              <p>
+                En Telegram aparece el aviso de apertura y, desde ese momento, el streaming del
+                agente se espeja editando el mismo mensaje. Mientras hay túnel:
+              </p>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>En Telegram</th>
+                      <th>Qué hace</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Texto normal</td>
+                      <td>Llega al agente como un mensaje de usuario (prompt)</td>
+                    </tr>
+                    <tr>
+                      <td><code>/tgc-status</code></td>
+                      <td>Estado y contadores del túnel</td>
+                    </tr>
+                    <tr>
+                      <td><code>/tgc-cancel</code></td>
+                      <td>Cancela el trabajo en curso del agente</td>
+                    </tr>
+                    <tr>
+                      <td><code>/tgc-detach</code></td>
+                      <td>Cierra el túnel (el plugin mata el bridge)</td>
+                    </tr>
+                    <tr>
+                      <td><code>/tgc-help</code></td>
+                      <td>Ayuda rápida</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p>Desde la terminal puedes listar, adjuntar y cerrar túneles sin pasar por el móvil:</p>
+              <div class="code">
+                <div class="code-head">
+                  <span class="code-lang">bash</span>
+                  <button class="copy" type="button" data-copy>Copiar</button>
+                </div>
+                <pre><code>tgc tunnel                     # lista los túneles abiertos
+tgc tunnel list --json
+tgc tunnel status dsh --json   # estado de un agente concreto
+tgc tunnel dsh 4ad477bc        # adjunta: espeja eventos y acepta prompts
+tgc tunnel stop                # cierra el túnel más reciente</code></pre>
+              </div>
+
+              <div class="callout callout--info">
+                <span class="callout-icon" aria-hidden="true">i</span>
+                <p>
+                  Exit codes del túnel: <code>0</code> normal, <code>4</code> túnel no encontrado,
+                  <code>5</code> daemon caído. Límites de la v1.3: un túnel por sesión, solo texto
+                  desde Telegram, hasta 3 túneles simultáneos y cierre por inactividad.
+                </p>
+              </div>
+            </section>
+
+            <section id="pidelo-a-tu-agente">
+              <h2>Pídeselo a tu agente</h2>
+              <p>
+                Pega este prompt en la sesión del agente cuyo túnel quieres activar. El agente
+                detecta su propio tipo, instala el plugin correcto y te dice cómo recargar, sin tocar
+                tus credenciales.
+              </p>
+
+              <div class="prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="3" />
+                      <path d="M8 9h8M8 13h5" />
+                    </svg>
+                    prompt copiable · plugin del túnel
+                  </span>
+                  <button class="copy" type="button" data-copy>Copiar prompt</button>
+                </div>
+                <pre>Quiero activar el modo túnel de `tgc` para esta sesión de agente y seguir el trabajo desde mi Telegram. Ayúdame a instalarlo y verificarlo, sin tocar mis credenciales.
+
+1. Identifica en qué agente estás corriendo (DeepSeek Harness/DSH, opencode o pi) y comprueba si `tgc` está instalado y autenticado con `tgc status --json`. Si falta `tgc`, dímelo y espera: lo instalo yo con la guía de instalación.
+2. Si ya está autenticado, instala el plugin que corresponde a tu agente:
+   - DSH: `tgc plug-install tunnel-dsh --register --json`
+   - opencode: `tgc plug-install tunnel-opencode --json`
+   - pi: `tgc plug-install tunnel-pi --json`
+   Si te doy un proyecto concreto, añade `--project .`; si quieres enseñarme antes qué haría, usa `--dry-run`.
+3. Verifica con `tgc plug-list --json` y dime ruta, origen, si está registrado y si hay que reiniciar.
+4. Explícame exactamente cómo recargar mi agente: DSH reiniciando el perfil o seleccionando el bundle en Ajustes → Plugins; opencode con recarga automática; pi con `/reload`.
+5. No me pidas el token ni ejecutes `tgc login` por mí. No abras el túnel todavía: cuando recargue, te escribiré `/tgc-tunnel` y a partir de ahí me guías.
+6. Si `plug-install` devuelve exit 7 en DSH, los archivos ya están copiados: léeme las `instructions` del JSON y ayúdame a seleccionar el bundle en la app.</pre>
+              </div>
+            </section>
+
+            <section id="problemas">
+              <h2>Problemas frecuentes</h2>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Síntoma</th>
+                      <th>Causa probable</th>
+                      <th>Solución</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>/tgc-tunnel</code> no existe</td>
+                      <td>Plugin no instalado o agente sin recargar</td>
+                      <td><code>tgc plug-install tunnel-&lt;agente&gt;</code> y reinicia/recarga</td>
+                    </tr>
+                    <tr>
+                      <td><code>tgc tunnel</code> vacío tras abrir</td>
+                      <td>El bridge cerró (daemon o sesión distinta)</td>
+                      <td><code>tgc status --json</code> y revisa <code>~/.tgc/logs/tunnel-&lt;agente&gt;-&lt;sesión&gt;.log</code></td>
+                    </tr>
+                    <tr>
+                      <td>exit 5 en <code>tunnel status</code></td>
+                      <td>Daemon caído</td>
+                      <td><code>tgc serve</code></td>
+                    </tr>
+                    <tr>
+                      <td>exit 4 al adjuntar</td>
+                      <td>No hay túnel para ese agente/sesión</td>
+                      <td>Abre <code>/tgc-tunnel</code> dentro del agente y usa <code>tgc tunnel list</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>plug-install</code> exit 7</td>
+                      <td>Falló el registro del bundle en DSH</td>
+                      <td>Los archivos están copiados: sigue las <code>instructions</code> y reinicia DSH</td>
+                    </tr>
+                    <tr>
+                      <td>Los mensajes del móvil no llegan</td>
+                      <td>Túnel cerrado, otra sesión o adjunto rechazado</td>
+                      <td>Comprueba <code>/tgc-status</code>; envía solo texto</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <div class="pager">
+              <a href="/docs/instalacion.html">
+                <span class="pg-dir">← Anterior</span>
+                <span class="pg-name">Instalación</span>
+              </a>
+              <a class="pg-next" href="/docs/cli.html">
+                <span class="pg-dir">Siguiente →</span>
+                <span class="pg-name">CLI</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-main">
+          <div class="footer-brand">
+            <a class="brand" href="/" aria-label="tgc — inicio">
+              <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+                <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#brandGrad)" />
+                <path
+                  d="M17 22.5 28 32 17 41.5"
+                  fill="none"
+                  stroke="#F2FAFF"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M34 42h13"
+                  fill="none"
+                  stroke="#F2FAFF"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span class="brand-name">tgc</span>
+            </a>
+            <p>
+              Un CLI en Python que convierte a tu agente en un bot de Telegram privado. Sin
+              servidores, sin abrir puertos y solo con la stdlib.
+            </p>
+            <span class="footer-status">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              v1.3 · MIT · Windows / Linux / macOS
+            </span>
+          </div>
+
+          <div class="footer-col">
+            <h2>Producto</h2>
+            <ul>
+              <li><a href="/docs/instalacion.html">Instalación</a></li>
+              <li><a href="/docs/plugins.html">Plugins del túnel</a></li>
+              <li><a href="/docs/cli.html">Referencia del CLI</a></li>
+              <li><a href="/docs/cli.html#pruebas">Pruebas</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h2>Documentación</h2>
+            <ul>
+              <li><a href="/docs/">Índice de docs</a></li>
+              <li><a href="/docs/cli.html#autenticacion">Autenticación</a></li>
+              <li><a href="/docs/cli.html#agentes">Para agentes</a></li>
+              <li><a href="/docs/plugins.html#pidelo-a-tu-agente">Pídeselo a tu agente</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h2>Proyecto</h2>
+            <ul>
+              <li>
+                <a href="https://github.com/elfrask/telegram-cli" target="_blank" rel="noopener">
+                  GitHub
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/elfrask/telegram-cli/releases"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Releases
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/elfrask/telegram-cli/issues"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Issues
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/elfrask/telegram-cli/blob/master/LICENSE"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Licencia MIT
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>
+            © 2026 elfrask <span class="dot-sep">·</span> MIT
+            <span class="dot-sep">·</span> Hecho con Vite y CSS propio, sin analytics.
+          </span>
+          <span><a href="#">Volver arriba ↑</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
