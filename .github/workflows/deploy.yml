@@ -40,6 +40,10 @@ jobs:
 
       - name: Configurar Pages
         uses: actions/configure-pages@v5
+        with:
+          # Primer despliegue: habilita Pages (Source = GitHub Actions) si aún
+          # no está configurado, para que el repo funcione sin pasos manuales.
+          enablement: true
 
       - name: Subir el artefacto
         uses: actions/upload-pages-artifact@v3
