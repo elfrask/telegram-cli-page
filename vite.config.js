@@ -18,7 +18,6 @@ export default defineConfig({
         landing: page('./index.html'),
         docs: page('./docs/index.html'),
         instalacion: page('./docs/instalacion.html'),
-        plugins: page('./docs/plugins.html'),
         cli: page('./docs/cli.html'),
         deploy_notes: page('./deploy-notes/index.html'),
       },

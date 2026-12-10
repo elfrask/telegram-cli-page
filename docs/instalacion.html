@@ -115,7 +115,7 @@
             <p class="doc-nav-title">Guía</p>
             <a href="./">Índice</a>
             <a href="instalacion.html" aria-current="page">Instalación</a>
-            <a href="plugins.html">Plugins del túnel</a>
+            <a href="cli.html#comandos">Servidor y mensajes</a>
             <a href="cli.html">CLI</a>
           </div>
           <div class="doc-nav-group page-toc-group">
@@ -568,14 +568,14 @@ Pasos:
 5. Cuando te diga que ya hice login, comprueba con `tgc status --json` y `tgc probe token --json` (y `tgc probe session --json --no-send` si hace falta) y muéstrame un resumen claro.
 6. Si algo falla, ejecuta `tgc doctor --json` antes de proponer cambios y no añadas dependencias obligatorias: el CLI funciona solo con la stdlib.
 
-No instales plugins ni abras túneles salvo que te lo pida: mi objetivo ahora es solo dejar `tgc` instalado, autenticado y verificado.</pre>
+No instales dependencias nuevas ni abras puertos salvo que te lo pida: mi objetivo ahora es solo dejar `tgc` instalado, autenticado y verificado.</pre>
               </div>
 
               <p>
                 Cuando termine, continúa con la
-                <a href="cli.html">referencia del CLI</a> para mensajes, preguntas y
-                notificaciones, o con los <a href="plugins.html">plugins del túnel</a> si
-                quieres espejar la sesión del agente en Telegram.
+                <a href="cli.html">referencia del CLI</a> para mensajes, preguntas,
+                notificaciones, o con el <a href="cli.html#comandos">servidor local y los mensajes
+                entrantes</a> si quieres que el agente reciba lo que le escribes desde Telegram.
               </p>
 
               <div class="callout callout--info">
@@ -593,9 +593,9 @@ No instales plugins ni abras túneles salvo que te lo pida: mi objetivo ahora es
                 <span class="pg-dir">← Anterior</span>
                 <span class="pg-name">Índice de documentación</span>
               </a>
-              <a class="pg-next" href="plugins.html">
+              <a class="pg-next" href="cli.html">
                 <span class="pg-dir">Siguiente →</span>
-                <span class="pg-name">Plugins del túnel</span>
+                <span class="pg-name">CLI</span>
               </a>
             </div>
           </article>
@@ -642,7 +642,7 @@ No instales plugins ni abras túneles salvo que te lo pida: mi objetivo ahora es
             <h2>Producto</h2>
             <ul>
               <li><a href="instalacion.html">Instalación</a></li>
-              <li><a href="plugins.html">Plugins del túnel</a></li>
+              <li><a href="cli.html#comandos">Servidor y mensajes</a></li>
               <li><a href="cli.html">Referencia del CLI</a></li>
               <li><a href="cli.html#pruebas">Pruebas</a></li>
             </ul>
@@ -654,7 +654,7 @@ No instales plugins ni abras túneles salvo que te lo pida: mi objetivo ahora es
               <li><a href="./">Índice de docs</a></li>
               <li><a href="cli.html#autenticacion">Autenticación</a></li>
               <li><a href="cli.html#agentes">Para agentes</a></li>
-              <li><a href="plugins.html#pidelo-a-tu-agente">Pídeselo a tu agente</a></li>
+              <li><a href="instalacion.html#pidelo-a-tu-agente">Pídeselo a tu agente</a></li>
               <li><a href="../deploy-notes/">Notas de despliegue</a></li>
             </ul>
           </div>

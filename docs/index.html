@@ -6,7 +6,7 @@
     <title>Documentación — tgc</title>
     <meta
       name="description"
-      content="Documentación de telegram-cli (tgc): instalación del CLI, plugins del túnel para DSH/opencode/pi, comandos, modo --json y pruebas."
+      content="Documentación de telegram-cli (tgc): instalación del CLI, servidor local y mensajes, comandos, modo --json y pruebas."
     />
     <meta name="theme-color" content="#060a11" />
     <meta property="og:type" content="website" />
@@ -14,7 +14,7 @@
     <meta property="og:title" content="Documentación — tgc" />
     <meta
       property="og:description"
-      content="Instalación, plugins del túnel y referencia del CLI de telegram-cli."
+      content="Instalación, servidor local y mensajes, y referencia del CLI de telegram-cli."
     />
     <meta property="og:url" content="https://elfrask.github.io/telegram-cli-page/docs/" />
     <link rel="canonical" href="https://elfrask.github.io/telegram-cli-page/docs/" />
@@ -94,8 +94,8 @@
           </nav>
           <h1>Documentación</h1>
           <p class="lead">
-            Guía breve y práctica de <strong>telegram-cli</strong>: instala el CLI, espeja tu sesión
-            de agente en Telegram y aprende los comandos que usarás a diario.
+            Guía breve y práctica de <strong>telegram-cli</strong>: instala el CLI, controla el
+            servidor local y aprende los comandos que usarás a diario.
           </p>
           <div class="chip-row">
             <span class="chip chip--accent">v1.0.0</span>
@@ -112,7 +112,7 @@
             <p class="doc-nav-title">Guía</p>
             <a href="./" aria-current="page">Índice</a>
             <a href="instalacion.html">Instalación</a>
-            <a href="plugins.html">Plugins del túnel</a>
+            <a href="cli.html#comandos">Servidor y mensajes</a>
             <a href="cli.html">CLI</a>
           </div>
           <div class="doc-nav-group page-toc-group">
@@ -159,19 +159,18 @@
                   </span>
                 </a>
 
-                <a class="doc-card" href="plugins.html">
+                <a class="doc-card" href="cli.html#comandos">
                   <span class="doc-card-icon">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <circle cx="12" cy="12" r="2" />
-                      <path
-                        d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"
-                      />
+                      <rect x="2" y="3" width="20" height="8" rx="2" />
+                      <rect x="2" y="13" width="20" height="8" rx="2" />
+                      <path d="M6 7h.01M6 17h.01" />
                     </svg>
                   </span>
-                  <h3>Plugins del túnel</h3>
+                  <h3>Servidor y mensajes</h3>
                   <p>
-                    Espeja la sesión de DSH, opencode o pi en Telegram con
-                    <code>/tgc-tunnel</code> y sigue el trabajo desde el móvil.
+                    Arranca y controla el daemon local con <code>tgc server</code>, y recibe
+                    mensajes, respuestas y archivos con <code>tgc inbox</code>.
                   </p>
                   <span class="doc-card-go">
                     Ver guía
@@ -316,10 +315,9 @@ tgc status --json         # comprobar sesión y daemon</code></pre>
             <section id="para-agentes">
               <h2>Vas a pedírselo a un agente</h2>
               <p>
-                Las guías de <a href="instalacion.html#pidelo-a-tu-agente">instalación</a> y de
-                <a href="plugins.html#pidelo-a-tu-agente">plugins</a> incluyen un bloque
-                <strong>«Pídeselo a tu agente»</strong>: un prompt copiable para pegar en Claude
-                Code, Codex, DeepSeek Harness u opencode, donde tu agente instala, configura y
+                La guía de <a href="instalacion.html#pidelo-a-tu-agente">instalación</a> incluye un
+                bloque <strong>«Pídeselo a tu agente»</strong>: un prompt copiable para pegar en
+                Claude Code, Codex, DeepSeek Harness u opencode, donde tu agente instala, configura y
                 verifica <code>tgc</code> sin pedirte el token por el chat.
               </p>
               <p>
@@ -382,7 +380,7 @@ tgc status --json         # comprobar sesión y daemon</code></pre>
             <h2>Producto</h2>
             <ul>
               <li><a href="instalacion.html">Instalación</a></li>
-              <li><a href="plugins.html">Plugins del túnel</a></li>
+              <li><a href="cli.html#comandos">Servidor y mensajes</a></li>
               <li><a href="cli.html">Referencia del CLI</a></li>
               <li><a href="cli.html#pruebas">Pruebas</a></li>
             </ul>
@@ -394,7 +392,7 @@ tgc status --json         # comprobar sesión y daemon</code></pre>
               <li><a href="./">Índice de docs</a></li>
               <li><a href="cli.html#autenticacion">Autenticación</a></li>
               <li><a href="cli.html#agentes">Para agentes</a></li>
-              <li><a href="plugins.html#pidelo-a-tu-agente">Pídeselo a tu agente</a></li>
+              <li><a href="instalacion.html#pidelo-a-tu-agente">Pídeselo a tu agente</a></li>
               <li><a href="../deploy-notes/">Notas de despliegue</a></li>
             </ul>
           </div>

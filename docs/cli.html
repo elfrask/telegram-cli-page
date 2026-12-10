@@ -6,7 +6,7 @@
     <title>CLI — Documentación de tgc</title>
     <meta
       name="description"
-      content="Referencia del CLI de telegram-cli: autenticación en dos pasos, send, ask --next, notify, menu, form, inbox, tunnel, screenshot, modo --json, exit codes y pruebas."
+      content="Referencia del CLI de telegram-cli: autenticación en dos pasos, send, ask --next, notify, menu, form, inbox, server, skill, screenshot, modo --json, exit codes y pruebas."
     />
     <meta name="theme-color" content="#060a11" />
     <meta property="og:type" content="article" />
@@ -114,7 +114,7 @@
             <p class="doc-nav-title">Guía</p>
             <a href="./">Índice</a>
             <a href="instalacion.html">Instalación</a>
-            <a href="plugins.html">Plugins del túnel</a>
+            <a href="cli.html#comandos">Servidor y mensajes</a>
             <a href="cli.html" aria-current="page">CLI</a>
           </div>
           <div class="doc-nav-group page-toc-group">
@@ -286,14 +286,27 @@ tgc logout --all             # borra sesión y token</code></pre>
                       <td><code>tgc form --file briefing.yaml</code></td>
                     </tr>
                     <tr>
-                      <td><code>inbox list</code> / <code>get</code></td>
-                      <td>Archivos que te ha enviado el owner al bot</td>
-                      <td><code>tgc inbox list --limit 20</code></td>
+                      <td><code>inbox list</code> / <code>get</code> / <code>wait</code></td>
+                      <td>
+                        Archivos y mensajes que te ha enviado el owner al bot; <code>wait</code>
+                        bloquea hasta el próximo mensaje o respuesta
+                      </td>
+                      <td><code>tgc inbox wait --timeout 300</code></td>
                     </tr>
                     <tr>
-                      <td><code>tunnel</code></td>
-                      <td>Listar, adjuntar o cerrar el espejo de una sesión de agente</td>
-                      <td><code>tgc tunnel dsh 4ad477bc</code></td>
+                      <td><code>server</code></td>
+                      <td>Arranca el servidor local (daemon) y muestra si está activo</td>
+                      <td><code>tgc server</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>server restart</code> / <code>shutdown</code></td>
+                      <td>Reinicia o para el servidor local</td>
+                      <td><code>tgc server restart</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>server status</code></td>
+                      <td>Estado del servidor local y de la sesión</td>
+                      <td><code>tgc server status --json</code></td>
                     </tr>
                     <tr>
                       <td><code>screenshot</code></td>
@@ -306,9 +319,9 @@ tgc logout --all             # borra sesión y token</code></pre>
                       <td><code>tgc display list --json</code></td>
                     </tr>
                     <tr>
-                      <td><code>plug-install</code></td>
-                      <td>Instalar el plugin del túnel en DSH, opencode o pi</td>
-                      <td><code>tgc plug-install tunnel-dsh --register --json</code></td>
+                      <td><code>skill</code></td>
+                      <td>Imprime la skill completa del agente o la instala en un directorio</td>
+                      <td><code>tgc skill --print</code></td>
                     </tr>
                     <tr>
                       <td><code>capabilities</code></td>
@@ -461,10 +474,12 @@ tgc send --file '$captures/panel.png' "Estado del panel"</code></pre>
                 caracteres.
               </p>
 
-              <h3>Inbox</h3>
+              <h3>Inbox y mensajes entrantes</h3>
               <p>
                 Todo lo que el owner envía al bot se descarga a <code>&lt;home&gt;/inbox/&lt;fecha&gt;/</code>
-                y se indexa. Usa <code>item.path</code> para leer los archivos.
+                y se indexa. Usa <code>item.path</code> para leer los archivos. Con
+                <code>tgc inbox wait</code> el agente se queda bloqueado hasta que llegue el próximo
+                mensaje o la respuesta a un mensaje anterior.
               </p>
               <div class="code">
                 <div class="code-head">
@@ -472,7 +487,8 @@ tgc send --file '$captures/panel.png' "Estado del panel"</code></pre>
                   <button class="copy" type="button" data-copy>Copiar</button>
                 </div>
                 <pre><code>tgc inbox list --limit 20 --json
-tgc inbox get 20260101-3f2a1b --json</code></pre>
+tgc inbox get 20260101-3f2a1b --json
+tgc inbox wait --timeout 300 --json</code></pre>
               </div>
 
               <h3>Capturas de pantalla</h3>
@@ -538,7 +554,7 @@ tgc send --file '$captures/panel.png' "Estado del panel"</code></pre>
                     <tr><td><code>1</code></td><td>error</td><td>Error genérico</td></tr>
                     <tr><td><code>2</code></td><td>usage</td><td>Argumentos inválidos</td></tr>
                     <tr><td><code>3</code></td><td>timeout</td><td>Sin respuesta o cancelado por el usuario</td></tr>
-                    <tr><td><code>4</code></td><td>not_linked</td><td>Falta token o sesión (o túnel no encontrado)</td></tr>
+                    <tr><td><code>4</code></td><td>not_linked</td><td>Falta token o sesión</td></tr>
                     <tr><td><code>5</code></td><td>daemon</td><td>Daemon no disponible / error IPC</td></tr>
                     <tr><td><code>6</code></td><td>denied</td><td>Denegado por seguridad</td></tr>
                     <tr><td><code>7</code></td><td>telegram</td><td>Error de la Bot API / token inválido</td></tr>
@@ -598,9 +614,7 @@ tgc_json notify done "Tarea terminada" --details id=42 >/dev/null</code></pre>
                 Son unos 450 tests contra <code>tests/fake_bot_api.py</code> (una Bot API falsa en
                 localhost): autenticación en dos pasos, vinculación one-time, permisos de owner,
                 envíos, archivos, preguntas encadenadas (botones, texto libre, cancelar, timeout),
-                menús, formularios, capturas, inbox, reinicios, modo túnel y
-                <code>plug-install</code>. Los plugins se validan además con un harness Node en
-                <code>tests/js/</code>.
+                menús, formularios, capturas, inbox y servidor local.
               </p>
 
               <h3>Demo reproducible</h3>
@@ -609,12 +623,11 @@ tgc_json notify done "Tarea terminada" --details id=42 >/dev/null</code></pre>
                   <span class="code-lang">bash · demo offline</span>
                   <button class="copy" type="button" data-copy>Copiar</button>
                 </div>
-                <pre><code>python scripts/demo_offline.py    # set token → login → notify → ask → menú → form
-python scripts/tunnel_demo.py     # agente simulado + espejo + prompts</code></pre>
+                <pre><code>python scripts/demo_offline.py    # set token → login → notify → ask → menú → form</code></pre>
               </div>
               <p>
-                La demo general recorre el flujo completo con salida legible; la del túnel simula un
-                agente para ver el bridge y el espejo sin abrir Telegram.
+                La demo recorre el flujo completo con salida legible y sin tocar
+                <code>api.telegram.org</code>.
               </p>
 
               <h3>API falsa y aislamiento</h3>
@@ -681,9 +694,8 @@ tgc logs --lines 100</code></pre>
                   <tbody>
                     <tr>
                       <td>
-                        Suite completa, demo offline, daemon e IPC, menús y formularios, túnel
-                        (<code>tunnel_demo.py</code>), <code>plug-install --dry-run</code> y
-                        <code>plug-list</code>
+                        Suite completa, demo offline, daemon e IPC, menús y formularios, capturas,
+                        inbox y servidor local
                       </td>
                       <td>
                         <code>tgc set token</code> sin <code>--no-verify</code>,
@@ -713,16 +725,16 @@ tgc notify done "Prueba real de tgc" --json</code></pre>
                 <span class="callout-icon" aria-hidden="true">!</span>
                 <p>
                   <strong>No dejes daemons colgando en tests:</strong> usa <code>--no-daemon</code> o
-                  <code>tgc stop</code> al terminar, y aísla siempre con <code>TGC_HOME</code> y
+                  <code>tgc server shutdown</code> al terminar, y aísla siempre con <code>TGC_HOME</code> y
                   <code>TGC_API_BASE</code>. El daemon real vive en <code>runtime/daemon.json</code>.
                 </p>
               </div>
             </section>
 
             <div class="pager">
-              <a href="plugins.html">
+              <a href="instalacion.html">
                 <span class="pg-dir">← Anterior</span>
-                <span class="pg-name">Plugins del túnel</span>
+                <span class="pg-name">Instalación</span>
               </a>
               <a class="pg-next" href="./">
                 <span class="pg-dir">Siguiente →</span>
@@ -773,7 +785,7 @@ tgc notify done "Prueba real de tgc" --json</code></pre>
             <h2>Producto</h2>
             <ul>
               <li><a href="instalacion.html">Instalación</a></li>
-              <li><a href="plugins.html">Plugins del túnel</a></li>
+              <li><a href="cli.html#comandos">Servidor y mensajes</a></li>
               <li><a href="cli.html">Referencia del CLI</a></li>
               <li><a href="cli.html#pruebas">Pruebas</a></li>
             </ul>
@@ -785,7 +797,7 @@ tgc notify done "Prueba real de tgc" --json</code></pre>
               <li><a href="./">Índice de docs</a></li>
               <li><a href="cli.html#autenticacion">Autenticación</a></li>
               <li><a href="cli.html#agentes">Para agentes</a></li>
-              <li><a href="plugins.html#pidelo-a-tu-agente">Pídeselo a tu agente</a></li>
+              <li><a href="instalacion.html#pidelo-a-tu-agente">Pídeselo a tu agente</a></li>
               <li><a href="../deploy-notes/">Notas de despliegue</a></li>
             </ul>
           </div>

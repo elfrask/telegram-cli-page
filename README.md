@@ -20,8 +20,7 @@ También funciona con `npm install` / `npm run dev` / `npm run build`.
 index.html                  landing
 docs/index.html             índice de documentación
 docs/instalacion.html       instalación del CLI (+ prompt «Pídeselo a tu agente»)
-docs/plugins.html           plugins del túnel DSH/opencode/pi (+ prompt)
-docs/cli.html               comandos, --json, exit codes y pruebas
+docs/cli.html               comandos, servidor local, --json, exit codes y pruebas
 deploy-notes/index.html     runbook de despliegue + notas de la release v1.0.0
 src/style.css               sistema de diseño (dark terminal, acento Telegram)
 src/main.js                 nav móvil, copiar al portapapeles, pestañas, scrollspy, terminal

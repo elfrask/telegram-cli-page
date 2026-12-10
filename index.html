@@ -6,7 +6,7 @@
     <title>tgc — Convierte a tu agente en un bot de Telegram</title>
     <meta
       name="description"
-      content="tgc convierte a tu agente en un bot de Telegram privado: mensajes, archivos, preguntas con espera, menús, formularios, notificaciones, inbox y túnel remoto. Sin servidores, sin abrir puertos, solo stdlib."
+      content="tgc convierte a tu agente en un bot de Telegram privado: mensajes, archivos, preguntas con espera, menús, formularios, notificaciones, inbox y mensajes entrantes. Sin servidores, sin abrir puertos, solo stdlib."
     />
     <meta name="theme-color" content="#060a11" />
     <meta property="og:type" content="website" />
@@ -14,7 +14,7 @@
     <meta property="og:title" content="tgc — Convierte a tu agente en un bot de Telegram" />
     <meta
       property="og:description"
-      content="CLI en Python que le da a cualquier agente un canal privado con tu móvil: send, ask, notify, menús, formularios, inbox y túnel remoto."
+      content="CLI en Python que le da a cualquier agente un canal privado con tu móvil: send, ask, notify, menús, formularios, inbox y mensajes entrantes."
     />
     <meta property="og:url" content="https://elfrask.github.io/telegram-cli-page/" />
     <meta name="twitter:card" content="summary" />
@@ -93,7 +93,7 @@
           <div class="hero-copy">
             <div class="hero-kicker">
               <span class="version-pill"><span class="pulse-dot"></span> v1.0.0 · primera release</span>
-              <span class="kicker-note">Túnel para DSH, opencode y pi · auth en dos pasos</span>
+              <span class="kicker-note">Servidor local y mensajes entrantes · auth en dos pasos</span>
             </div>
 
             <h1 id="hero-title">
@@ -102,7 +102,7 @@
 
             <p class="hero-sub">
               Mensajes y archivos, preguntas que esperan respuesta, menús encadenados,
-              formularios, notificaciones, inbox y túnel remoto.
+              formularios, notificaciones, inbox y mensajes que llegan desde tu móvil.
               <strong>Sin servidores, sin abrir puertos</strong> y solo con la stdlib de Python.
             </p>
 
@@ -313,16 +313,15 @@ cd telegram-cli &amp;&amp; pip install -e ".[full]"</code></pre>
               <span class="num" aria-hidden="true">07</span>
               <div class="feature-icon">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="12" cy="12" r="2" />
-                  <path
-                    d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"
-                  />
+                  <rect x="2" y="3" width="20" height="8" rx="2" />
+                  <rect x="2" y="13" width="20" height="8" rx="2" />
+                  <path d="M6 7h.01M6 17h.01" />
                 </svg>
               </div>
-              <h3>Espeja la sesión</h3>
+              <h3>Servidor local y mensajes</h3>
               <p>
-                Túnel bidireccional en vivo con DSH, opencode y pi: <code>/tgc-tunnel</code>,
-                streaming del agente y prompts desde el móvil.
+                El daemon se controla con <code>tgc server</code> (estado, reinicio y parada) y
+                <code>tgc inbox wait</code> te entrega el próximo mensaje o respuesta del móvil.
               </p>
             </article>
 
@@ -654,8 +653,8 @@ tgc notify done "Migración completada" --details filas=1240 --duration 312</cod
               </ul>
               <div class="btn-row" style="margin-top: 20px">
                 <a class="btn btn-ghost btn-sm" href="docs/cli.html#agentes">Contrato JSON</a>
-                <a class="btn btn-ghost btn-sm" href="docs/plugins.html#pidelo-a-tu-agente">
-                  Instalar con tu agente
+                <a class="btn btn-ghost btn-sm" href="docs/instalacion.html#pidelo-a-tu-agente">
+                  Pídeselo a tu agente
                 </a>
               </div>
             </div>
@@ -732,8 +731,8 @@ tgc notify done "Migración completada" --details filas=1240 --duration 312</cod
               <summary>¿Qué agentes puede usar tgc?</summary>
               <div class="faq-answer">
                 Cualquiera que pueda ejecutar comandos: Claude Code, Codex, DeepSeek Harness,
-                opencode, scripts autónomos o cron. El modo túnel (espejar la sesión en vivo) está
-                disponible para DSH, opencode y pi mediante plugins.
+                opencode, scripts autónomos o cron. Lo que le escribas al bot desde el móvil se lee
+                desde la terminal con <code>tgc inbox</code>.
               </div>
             </details>
             <details class="faq-item">
@@ -817,7 +816,7 @@ tgc login</code></pre>
             <h2>Producto</h2>
             <ul>
               <li><a href="docs/instalacion.html">Instalación</a></li>
-              <li><a href="docs/plugins.html">Plugins del túnel</a></li>
+              <li><a href="docs/cli.html#comandos">Servidor y mensajes</a></li>
               <li><a href="docs/cli.html">Referencia del CLI</a></li>
               <li><a href="docs/cli.html#pruebas">Pruebas</a></li>
             </ul>
@@ -829,7 +828,7 @@ tgc login</code></pre>
               <li><a href="docs/">Índice de docs</a></li>
               <li><a href="docs/cli.html#autenticacion">Autenticación</a></li>
               <li><a href="docs/cli.html#agentes">Para agentes</a></li>
-              <li><a href="docs/plugins.html#pidelo-a-tu-agente">Pídeselo a tu agente</a></li>
+              <li><a href="docs/instalacion.html#pidelo-a-tu-agente">Pídeselo a tu agente</a></li>
               <li><a href="deploy-notes/">Notas de despliegue</a></li>
             </ul>
           </div>

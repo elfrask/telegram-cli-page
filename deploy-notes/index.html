@@ -116,7 +116,7 @@
             <p class="doc-nav-title">Guía</p>
             <a href="../docs/">Índice</a>
             <a href="../docs/instalacion.html">Instalación</a>
-            <a href="../docs/plugins.html">Plugins del túnel</a>
+            <a href="../docs/cli.html#comandos">Servidor y mensajes</a>
             <a href="../docs/cli.html">CLI</a>
             <a href="./" aria-current="page">Notas de despliegue</a>
           </div>
@@ -602,17 +602,10 @@ python -m http.server 8099 --directory .tmp/pages-sim</code></pre>
                       </td>
                     </tr>
                     <tr>
-                      <td>Túnel</td>
-                      <td>
-                        <code>tunnel stop</code> mataba el bridge sin enviar <code>detach</code> y no
-                        liberaba <code>TUNNEL_MAX_OPEN</code>; ahora cierra limpio y libera el cupo.
-                      </td>
-                    </tr>
-                    <tr>
                       <td>Tests</td>
                       <td>
-                        Estabilizados los de backup (permisos/backups), túnel
-                        (detach/stop) y <code>ask</code> (timeouts/cancelación).
+                        Estabilizados los de backup (permisos/backups) y <code>ask</code>
+                        (timeouts/cancelación).
                       </td>
                     </tr>
                     <tr>
@@ -693,19 +686,19 @@ python -m http.server 8099 --directory .tmp/pages-sim</code></pre>
                   archivos que el owner envía al bot.
                 </li>
                 <li>
-                  <strong>Túnel en vivo:</strong> espeja una sesión de DeepSeek Harness, opencode o
-                  pi en Telegram con <code>/tgc-tunnel</code> y <code>/tgc-status</code>,
-                  <code>/tgc-cancel</code>, <code>/tgc-detach</code>.
-                </li>
-                <li>
                   <strong>Capturas:</strong> <code>tgc screenshot</code> guarda en
                   <code>$captures</code> sin dependencias extra.
                 </li>
-                <li>
-                  <strong>Plugins:</strong> <code>tgc plug-install</code> y
-                  <code>tgc plug-list</code> para los plugins del túnel.
-                </li>
               </ul>
+
+              <div class="callout callout--info">
+                <span class="callout-icon" aria-hidden="true">i</span>
+                <p>
+                  Nota histórica: la v1.0.0 incluía un modo túnel experimental con plugins para
+                  agentes; se eliminó por completo. Hoy el servidor local (<code>tgc server</code>) y
+                  <code>tgc inbox</code> cubren la recepción de mensajes.
+                </p>
+              </div>
 
               <h3>Instalación</h3>
               <div class="code">
@@ -813,10 +806,6 @@ Get-FileHash .\tgc-v1.0.0-windows-x64.exe -Algorithm SHA256
                 <li>
                   <strong>Pages es un project page:</strong> la URL es
                   <code>/telegram-cli-page/</code>, no un dominio raíz.
-                </li>
-                <li>
-                  <strong>Un túnel por sesión</strong> de agente (hasta 3 túneles simultáneos por
-                  daemon); desde Telegram el túnel admite solo texto.
                 </li>
                 <li>
                   <strong>Solo el owner</strong> puede interactuar con el bot; los grupos están
@@ -948,7 +937,7 @@ Get-FileHash .\tgc-v1.0.0-windows-x64.exe -Algorithm SHA256
             <h2>Producto</h2>
             <ul>
               <li><a href="../docs/instalacion.html">Instalación</a></li>
-              <li><a href="../docs/plugins.html">Plugins del túnel</a></li>
+              <li><a href="../docs/cli.html#comandos">Servidor y mensajes</a></li>
               <li><a href="../docs/cli.html">Referencia del CLI</a></li>
               <li><a href="../docs/cli.html#pruebas">Pruebas</a></li>
             </ul>
@@ -960,7 +949,7 @@ Get-FileHash .\tgc-v1.0.0-windows-x64.exe -Algorithm SHA256
               <li><a href="../docs/">Índice de docs</a></li>
               <li><a href="../docs/cli.html#autenticacion">Autenticación</a></li>
               <li><a href="../docs/cli.html#agentes">Para agentes</a></li>
-              <li><a href="../docs/plugins.html#pidelo-a-tu-agente">Pídeselo a tu agente</a></li>
+              <li><a href="../docs/instalacion.html#pidelo-a-tu-agente">Pídeselo a tu agente</a></li>
               <li><a href="./">Notas de despliegue</a></li>
             </ul>
           </div>
